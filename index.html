@@ -2,9 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>一秒钟</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
@@ -985,14 +983,70 @@ button {
 <!-- PWA metadata: 一秒钟 -->
 <meta name="application-name" content="一秒钟">
 <meta name="apple-mobile-web-app-title" content="一秒钟">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#efe8da">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
-<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b1020">
+
+
+<style id="pwa-fullscreen-safe-area-fix">
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  overscroll-behavior: none;
+  background: #0b1020;
+}
+
+/* 让背景图真正铺到状态栏下方 */
+.phone-bg-stack,
+.real-bg-stack,
+.story-bg-stack {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  min-height: 100vh !important;
+}
+
+/* iOS 添加到主屏幕后，内容从屏幕顶部开始，不再被白条隔开 */
+body.mobile-storybook-v2,
+body.true-upload-bg,
+body.uploaded-storybook {
+  min-height: 100dvh !important;
+  padding-top: 0 !important;
+  background: #0b1020 !important;
+}
+
+/* 保留刘海安全区，但只给内容留，不给背景留 */
+body.mobile-storybook-v2 .hdr,
+body.true-upload-bg .hdr,
+body.uploaded-storybook .hdr {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 12px) !important;
+}
+
+/* 底部仍照顾 Home Indicator */
+body.mobile-storybook-v2 .nav,
+body.true-upload-bg .nav,
+body.uploaded-storybook .nav {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px) !important;
+}
+
+/* 避免 Safari/PWA 顶部默认白底露出 */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+</style>
 
 </head>
 <body>

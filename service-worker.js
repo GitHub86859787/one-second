@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yimiaozhong-v1';
+const CACHE_NAME = 'yimiaozhong-v3-fullscreen';
 const CORE_ASSETS = [
   './',
   './index.html',
