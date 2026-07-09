@@ -2,10 +2,13 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>一秒钟</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F5DFD1">
+<title>始</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=ZCOOL+KuaiLe&family=Schoolbell&display=swap" rel="stylesheet">
 <style>
 :root{
   /* page-driven palette — overwritten by JS applyPageTheme() on tab switch. Default = 始(Start) */
@@ -121,6 +124,12 @@ body[data-page="Observe"] .fx-fireflies{opacity:1}
 .btn-ai:active{transform:scale(.97)}
 .btn-ai.loading{opacity:.5;pointer-events:none}
 .ai-status{font-family:'Fredoka',sans-serif;font-style:normal;font-weight:500;font-size:13px;color:rgba(var(--ink-rgb),.45)}
+
+.consult-chat{max-height:36vh;overflow-y:auto;margin-bottom:14px;padding-right:2px}
+.consult-msg{padding:10px 14px;border-radius:16px;margin-bottom:8px;font-size:13px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.consult-msg.user{background:rgba(var(--sc-accent-rgb),.16);margin-left:18%;border-radius:16px 16px 4px 16px}
+.consult-msg.ai{background:rgba(255,255,255,.55);margin-right:18%;border-radius:16px 16px 16px 4px}
+.consult-empty{text-align:center;padding:20px;font-family:'Cormorant',serif;font-style:italic;font-size:12px;color:rgba(var(--ink-rgb),.35)}
 
 .main{flex:1;overflow:hidden;position:relative}
 .pg{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:16px 22px 110px;
@@ -679,6 +688,11 @@ body.mobile-storybook-v2[data-page="Observe"] .sec-title {
   text-shadow:0 2px 6px rgba(10,6,14,.34);
 }
 
+/* log-title 也是子元素自己写死了深色，同样的问题，一并补上 */
+body.mobile-storybook-v2[data-page="Observe"] .log-title {
+  color:rgba(247,239,219,.92) !important;
+}
+
 body.mobile-storybook-v2 .card-hint,
 body.mobile-storybook-v2 .frame-intro-line,
 body.mobile-storybook-v2 .frame-intro-note,
@@ -741,6 +755,24 @@ body.mobile-storybook-v2[data-page="Observe"] .dur-opt {
     radial-gradient(circle at 32% 26%, rgba(255,255,255,.14), transparent 34%),
     linear-gradient(180deg, rgba(82,70,90,.48), rgba(52,44,60,.56));
   color:rgba(246,236,216,.72);
+}
+
+/* 时长数字是.dur-opt内部单独的子元素，自己写死了颜色，不会跟着父容器变浅——单独补上，否则在观页的深色底上看不清 */
+body.mobile-storybook-v2[data-page="Observe"] .dur-num {
+  color:rgba(246,238,220,.9) !important;
+}
+body.mobile-storybook-v2[data-page="Observe"] .dur-unit {
+  color:rgba(246,238,220,.55) !important;
+}
+body.mobile-storybook-v2[data-page="Observe"] .dur-opt.sel .dur-num,
+body.mobile-storybook-v2[data-page="Observe"] .dur-opt.sel .dur-unit {
+  color:var(--sc-accent) !important;
+}
+body.mobile-storybook-v2[data-page="Observe"] .dur-opt.sel {
+  background:
+    radial-gradient(circle at 28% 24%, rgba(255,255,255,.20), transparent 34%),
+    linear-gradient(180deg, rgba(var(--sc-accent-rgb),.34), rgba(var(--sc-accent-rgb),.22)) !important;
+  border-color:var(--sc-accent) !important;
 }
 
 body.mobile-storybook-v2 .btn,
@@ -874,181 +906,46 @@ body.mobile-storybook-v2 .boot-mark {
 </style>
 
 
-<style id="crayon-font-only-override">
-/* 只改字体：全局蜡笔 / 手写感，不改变原背景和布局 */
-body,
-body *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline):not(polygon) {
-  font-family:
-    "ZCOOL KuaiLe",
-    "Marker Felt",
-    "Chalkboard SE",
-    "Comic Sans MS",
-    "Hannotate SC",
-    "STKaiti",
-    "KaiTi",
-    "PingFang SC",
-    cursive,
-    sans-serif !important;
+<style id="crayon-font-real">
+/* ===== 真正的蜡笔感，两层叠加 =====
+   第一层：中文用 ZCOOL KuaiLe（圆润手写体，Google Fonts里CJK覆盖最好的选择），
+           英文/数字用 Schoolbell（Google Fonts里最接近"粉笔/蜡笔在纸上"手感的字体，真实存在、全平台通用）。
+   第二层：给大标题类文字加一层SVG手绘扭曲滤镜（feTurbulence+feDisplacementMap），
+           让笔画边缘产生轻微的、不规则的抖动——这是唯一能在任何平台上做出"手画的"质感的方法，
+           因为不存在免费、覆盖中文汉字的"蜡笔纹理"字体文件，靠字体名称是做不出来的。
+   之前版本用的 "Marker Felt" "Chalkboard SE" 只在iOS/Mac上存在，Windows/Android上会直接失效，
+   这也是之前"改了但看不出变化"的原因。
+*/
+body, body *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline):not(polygon){
+  font-family:'ZCOOL KuaiLe','PingFang SC',sans-serif !important;
+}
+.hdr-sub,.hdr-time,.nb .nb-en,.ai-status,.fld-note,.ov-lbl,.timer-label,.log-date,.task-end,
+.timer-digits,.ov-num,.dur-num,.dur-unit{
+  font-family:'Schoolbell','ZCOOL KuaiLe',cursive,sans-serif !important;
 }
 
-/* 让字更像蜡笔写在纸上：轻微不均匀、柔边、手写感 */
-body {
-  font-synthesis-weight: none;
-  text-rendering: geometricPrecision;
-}
-
-.hdr-c,
-.sec-title,
-.fld-lbl,
-.task-title,
-.log-title,
-.toggle-txt,
-.task-tab,
-.btn,
-.btn-ai,
-.stuck-btn,
-.nb,
-.modal-title,
-.card-hint,
-.frame-intro-line,
-.frame-intro-note,
-.fld-note,
-.task-end,
-.task-today,
-.disclaimer,
-.log-obs,
-.lock-txt,
-.lock-sub,
-.bg-mini-label,
-.ov-num,
-.ov-lbl,
-.timer-digits,
-.timer-goal,
-.timer-label {
-  letter-spacing: .045em;
-  text-shadow:
-    .45px .45px 0 rgba(92, 78, 55, .12),
-    -.35px .25px 0 rgba(255, 255, 255, .22);
-}
-
-/* 标题再明显一点，像蜡笔标题字 */
-.hdr-c {
-  font-weight: 400 !important;
-  letter-spacing: .18em !important;
-  text-shadow:
-    0 1.5px 5px rgba(36, 26, 16, .22),
-    1px 1px 0 rgba(92, 78, 55, .16),
-    -1px .6px 0 rgba(255, 255, 255, .20) !important;
-}
-
-/* 输入框也统一成手写蜡笔感 */
-input,
-textarea,
-select,
-button {
-  font-family:
-    "ZCOOL KuaiLe",
-    "Marker Felt",
-    "Chalkboard SE",
-    "Comic Sans MS",
-    "Hannotate SC",
-    "STKaiti",
-    "KaiTi",
-    "PingFang SC",
-    cursive,
-    sans-serif !important;
-}
-
-/* 英文和数字不要太机械，也走手写感 */
-.hdr-sub,
-.hdr-time,
-.nb .nb-en,
-.ai-status,
-.fld-note,
-.ov-lbl,
-.timer-label,
-.log-date,
-.task-end {
-  font-family:
-    "ZCOOL KuaiLe",
-    "Marker Felt",
-    "Chalkboard SE",
-    "Comic Sans MS",
-    cursive,
-    sans-serif !important;
+/* 手绘扭曲滤镜：只加在大字/标题/按钮上，小字和输入框不加，避免影响可读性和打字体验 */
+.hdr-c,.lock-mark,.empty-mark{filter:url(#crayonWobbleBig)}
+.sec-title,.btn,.btn-strong,.btn-ai,.stuck-btn,.task-tab,.nb,.modal-title,.task-title,.log-title,.dur-opt,.exp-tag,.review-badge{
+  filter:url(#crayonWobble)
 }
 </style>
 
-
-<!-- PWA metadata: 一秒钟 -->
-<meta name="application-name" content="一秒钟">
-<meta name="apple-mobile-web-app-title" content="一秒钟">
-<link rel="manifest" href="./manifest.webmanifest">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0b1020">
-
-
-<style id="pwa-fullscreen-safe-area-fix">
-html,
-body {
-  width: 100%;
-  min-height: 100%;
-  margin: 0;
-  padding: 0;
-  overscroll-behavior: none;
-  background: #0b1020;
-}
-
-/* 让背景图真正铺到状态栏下方 */
-.phone-bg-stack,
-.real-bg-stack,
-.story-bg-stack {
-  position: fixed !important;
-  inset: 0 !important;
-  width: 100vw !important;
-  height: 100dvh !important;
-  min-height: 100vh !important;
-}
-
-/* iOS 添加到主屏幕后，内容从屏幕顶部开始，不再被白条隔开 */
-body.mobile-storybook-v2,
-body.true-upload-bg,
-body.uploaded-storybook {
-  min-height: 100dvh !important;
-  padding-top: 0 !important;
-  background: #0b1020 !important;
-}
-
-/* 保留刘海安全区，但只给内容留，不给背景留 */
-body.mobile-storybook-v2 .hdr,
-body.true-upload-bg .hdr,
-body.uploaded-storybook .hdr {
-  padding-top: calc(env(safe-area-inset-top, 0px) + 12px) !important;
-}
-
-/* 底部仍照顾 Home Indicator */
-body.mobile-storybook-v2 .nav,
-body.true-upload-bg .nav,
-body.uploaded-storybook .nav {
-  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px) !important;
-}
-
-/* 避免 Safari/PWA 顶部默认白底露出 */
-@supports (padding: max(0px)) {
-  body {
-    padding-left: env(safe-area-inset-left);
-    padding-right: env(safe-area-inset-right);
-  }
-}
-</style>
-
-<link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden">
+  <defs>
+    <filter id="crayonWobble" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.09" numOctaves="2" seed="6" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="crayonWobbleBig" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.1" numOctaves="2" seed="11" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
 
 <div class="boot" id="boot"><div class="boot-mark">始</div></div>
 
@@ -1136,7 +1033,7 @@ body.uploaded-storybook .nav {
             <label class="fld-lbl">框架内容</label>
             <textarea id="frText" placeholder="写下来，或粘贴进来。也可以点下面按钮让AI先起一版草稿。" rows="6"></textarea>
             <div class="ai-row">
-              <button class="btn-ai" id="btnAI" onclick="genFrameworkAI()">✦ AI 生成一版草稿</button>
+              <button class="btn-ai" id="btnAI" onclick="genFrameworkAI()">✦ 和 AI 商量着起草</button>
               <span class="ai-status" id="aiStatus"></span>
             </div>
           </div>
@@ -1184,7 +1081,7 @@ body.uploaded-storybook .nav {
           </div>
 
           <div class="ai-row" style="margin-bottom:14px">
-            <button class="btn-ai" id="btnDcAI" onclick="genThresholdAI()">✦ 拿不准的话，让AI帮我拟一版门槛和时长</button>
+            <button class="btn-ai" id="btnDcAI" onclick="genThresholdAI()">✦ 拿不准的话，和AI商量着拟</button>
             <span class="ai-status" id="dcAiStatus"></span>
           </div>
 
@@ -1266,7 +1163,7 @@ body.uploaded-storybook .nav {
         </div>
 
         <div class="ai-row" style="margin-bottom:6px">
-          <button class="btn-ai" id="btnPrAI" onclick="genProjectAI()">✦ AI 帮我拆成小任务</button>
+          <button class="btn-ai" id="btnPrAI" onclick="genProjectAI()">✦ 和 AI 商量怎么拆</button>
           <span class="ai-status" id="prAiStatus"></span>
         </div>
       </div>
@@ -1375,6 +1272,51 @@ body.uploaded-storybook .nav {
     <div class="card-hint" style="margin-bottom:14px">基于你已有的记录生成，只说数据里能看到的规律，不贴标签。这是这个时间点的一次观察，不代表以后一直是这样。</div>
     <div id="reviewContent" style="font-size:13px;line-height:1.9;color:var(--ink);white-space:pre-wrap;margin-bottom:16px"></div>
     <button class="btn btn-strong" onclick="saveReview()">保 存 这 次 复 盘</button>
+  </div>
+</div>
+
+<!-- generic confirm modal: replaces native confirm() which gets blocked in some in-app browsers (e.g. WeChat) -->
+<!-- AI consultation modal: chat back-and-forth before committing a draft -->
+<div class="modal" id="modConsult">
+  <div class="modal-bg" onclick="closeConsult()"></div>
+  <div class="modal-box">
+    <div class="modal-close" onclick="closeConsult()">✕</div>
+    <div class="modal-title" id="consultTitle">和 AI 商 量</div>
+    <div id="consultChat" class="consult-chat"></div>
+    <div class="fld">
+      <textarea id="consultInput" placeholder="有什么想法/建议，跟它说说" rows="2"></textarea>
+    </div>
+    <div class="ai-row" style="margin-bottom:14px">
+      <button class="btn-ai" id="btnConsultSend" onclick="sendConsultMsg(false)">发 送</button>
+      <span class="ai-status" id="consultStatus"></span>
+    </div>
+    <button class="btn btn-strong" onclick="confirmConsult()">✓ 就用这版，填入</button>
+  </div>
+</div>
+
+<div class="modal" id="modConfirm">
+  <div class="modal-bg" onclick="confirmModalCancel()"></div>
+  <div class="modal-box">
+    <div class="modal-close" onclick="confirmModalCancel()">✕</div>
+    <div class="modal-title">确 认</div>
+    <div class="card-hint" id="confirmMsg" style="margin-bottom:18px"></div>
+    <button class="btn btn-strong" onclick="confirmModalYes()">确 定</button>
+    <button class="btn" style="margin-top:10px" onclick="confirmModalCancel()">取 消</button>
+  </div>
+</div>
+
+<!-- generic prompt modal: replaces native prompt() -->
+<div class="modal" id="modPrompt">
+  <div class="modal-bg" onclick="promptModalCancel()"></div>
+  <div class="modal-box">
+    <div class="modal-close" onclick="promptModalCancel()">✕</div>
+    <div class="modal-title" id="promptTitle">请 填 写</div>
+    <div class="card-hint" id="promptMsg" style="margin-bottom:14px"></div>
+    <div class="fld">
+      <textarea id="promptInput" rows="3"></textarea>
+    </div>
+    <button class="btn btn-strong" onclick="promptModalSubmit()">确 定</button>
+    <button class="btn" style="margin-top:10px" onclick="promptModalCancel()">取 消</button>
   </div>
 </div>
 
@@ -1808,9 +1750,15 @@ function importData(evt){
   if(!file)return;
   const reader=new FileReader();
   reader.onload=e=>{
+    let data;
     try{
-      const data=JSON.parse(e.target.result);
-      if(!confirm('这会覆盖当前设备上的所有数据，确定要导入吗？')){evt.target.value='';return}
+      data=JSON.parse(e.target.result);
+    }catch(err){
+      alert('导入失败，文件格式不对：'+err.message);
+      evt.target.value='';
+      return;
+    }
+    showConfirm('这会覆盖当前设备上的所有数据，确定要导入吗？',()=>{
       tasks=data.tasks||[];
       logs=data.logs||[];
       decisions=data.decisions||[];
@@ -1821,16 +1769,18 @@ function importData(evt){
       renderTasks();renderFrames();renderDecisions();renderLogs();renderProjects();refreshFrameLinkOptions();updateOverviewBar();
       alert('导入完成。');
       closeModal('modSettings');
-    }catch(err){
-      alert('导入失败，文件格式不对：'+err.message);
-    }
-    evt.target.value='';
+      evt.target.value='';
+    });
   };
   reader.readAsText(file);
 }
 
 /* ============ shared: call Claude API ============ */
 async function callClaude(key,userText,maxTokens){
+  return callClaudeMessages(key,[{role:'user',content:userText}],maxTokens);
+}
+
+async function callClaudeMessages(key,messages,maxTokens){
   const res=await fetch('https://api.anthropic.com/v1/messages',{
     method:'POST',
     headers:{
@@ -1842,7 +1792,7 @@ async function callClaude(key,userText,maxTokens){
     body:JSON.stringify({
       model:'claude-sonnet-4-6',
       max_tokens:maxTokens||600,
-      messages:[{role:'user',content:userText}]
+      messages:messages
     })
   });
   if(!res.ok){
@@ -1853,32 +1803,13 @@ async function callClaude(key,userText,maxTokens){
   return (data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('\n').trim();
 }
 
-/* ============ AI framework draft (calls Anthropic API directly from this device) ============ */
-async function genFrameworkAI(){
+/* ============ AI framework draft — now via consult modal ============ */
+function genFrameworkAI(){
   const topic=document.getElementById('frTopic').value.trim();
-  if(!topic){alert('先填主题，再让AI起草');return}
+  if(!topic){alert('先填主题，再跟AI商量');return}
   const key=getApiKey();
   if(!key){openSettings();return}
-
-  const btn=document.getElementById('btnAI');
-  const status=document.getElementById('aiStatus');
-  btn.classList.add('loading');
-  status.textContent='生成中…';
-
-  try{
-    const text=await callClaude(key,`给"${topic}"这个主题写一个粗糙的学习框架草稿。要求：
-1. 只列大结构（4-7个模块/章节），每个模块一句话说清楚是什么
-2. 不用展开细节，这只是一个15分钟内会被锁定的草稿，粗糙就好
-3. 直接输出框架本身，不要加"好的""这是框架"之类的开场白，不要用markdown标题符号`,700);
-    document.getElementById('frText').value=text;
-    status.textContent='已生成，可以直接改';
-  }catch(e){
-    status.textContent='';
-    alert('生成失败：'+e.message+'\n\n可以检查一下key是否正确、账户是否有余额，或者直接手动写/粘贴。');
-  }finally{
-    btn.classList.remove('loading');
-    setTimeout(()=>{status.textContent=''},4000);
-  }
+  openConsult('frame',{topic});
 }
 
 let reviewDays=14; // default: 两周后提醒复查
@@ -1914,10 +1845,22 @@ function startFrameLock(){
 
   const similar=findSimilarFrame(topic);
   if(similar){
-    const diff=prompt(`已经有一个「${similar.topic}」了。这份和它具体差在哪一点？（说不清楚就先别建新的，回去用已有的那份）`);
-    if(!diff||!diff.trim())return;
+    showPrompt(
+      `已经有一个「${similar.topic}」了。这份和它具体差在哪一点？（说不清楚就先别建新的，回去用已有的那份）`,
+      '',
+      (diff)=>{
+        if(!diff)return;
+        actuallyStartFrameLock(topic,text);
+      },
+      '有什么不一样'
+    );
+    return;
   }
 
+  actuallyStartFrameLock(topic,text);
+}
+
+function actuallyStartFrameLock(topic,text){
   frDraftTopic=topic;
   window.__frReviewDays=reviewDays;
   document.getElementById('frTextEditing').value=text;
@@ -2041,21 +1984,22 @@ function speakText(frameId){
 }
 
 function requestRevise(id){
-  const reason=prompt('实际用了之后，具体哪里不合适？（说不清楚就先不改）');
-  if(!reason||!reason.trim())return;
-  const f=frames.find(x=>x.id===id);
-  if(!f)return;
-  f.history.push({text:f.text,reason:reason.trim(),revisedAt:Date.now()});
-  frDraftTopic=f.topic;
-  document.getElementById('frTopic').value=f.topic;
-  document.getElementById('frText').value=f.text;
-  frames=frames.filter(x=>x.id!==id);
-  sv('frames',frames);
-  goPage('Frame');
-  renderFrames();
-  refreshFrameLinkOptions();
-  updateOverviewBar();
-  window.scrollTo(0,0);
+  showPrompt('实际用了之后，具体哪里不合适？（说不清楚就先不改）','',(reason)=>{
+    if(!reason)return;
+    const f=frames.find(x=>x.id===id);
+    if(!f)return;
+    f.history.push({text:f.text,reason:reason,revisedAt:Date.now()});
+    frDraftTopic=f.topic;
+    document.getElementById('frTopic').value=f.topic;
+    document.getElementById('frText').value=f.text;
+    frames=frames.filter(x=>x.id!==id);
+    sv('frames',frames);
+    goPage('Frame');
+    renderFrames();
+    refreshFrameLinkOptions();
+    updateOverviewBar();
+    window.scrollTo(0,0);
+  },'哪里不合适');
 }
 
 /* ============ 择 : decision timer ============ */
@@ -2104,53 +2048,33 @@ function renderDurGrid(){
 }
 
 /* ============ AI: draft thresholds + duration ============ */
-async function genThresholdAI(){
+/* ============ AI: draft thresholds + duration — now via consult modal ============ */
+function genThresholdAI(){
   const title=document.getElementById('dcTitle').value.trim();
-  if(!title){alert('先写清楚你在纠结的事，再让AI帮忙拟');return}
+  if(!title){alert('先写清楚你在纠结的事，再跟AI商量');return}
   const key=getApiKey();
   if(!key){openSettings();return}
+  openConsult('threshold',{title});
+}
 
-  const btn=document.getElementById('btnDcAI');
-  const status=document.getElementById('dcAiStatus');
-  btn.classList.add('loading');
-  status.textContent='拟一版…';
-
-  try{
-    const text=await callClaude(key,`我在纠结这件事："${title}"。这是一个低风险、选错也容易改的日常小决定。
-请帮我拟：
-1. 两到三条"最低门槛"——是"有没有都行"的硬性最低要求，不是"越多越好"的理想条件，门槛要低，能让我5分钟内就选定一个选项
-2. 给自己多长时间做这个决定，从 5/10/15/30（分钟）里选一个最合适的
-
-严格按下面格式输出，不要多余的话：
-门槛1：xxx
-门槛2：xxx
-门槛3：xxx（如果不需要第三条就不写这行）
-时长：5`,300);
-
-    const lines=text.split('\n').map(l=>l.trim()).filter(Boolean);
-    let t1='',t2='',t3='',dur=10;
-    lines.forEach(l=>{
-      if(l.startsWith('门槛1'))t1=l.split('：')[1]||l.split(':')[1]||'';
-      else if(l.startsWith('门槛2'))t2=l.split('：')[1]||l.split(':')[1]||'';
-      else if(l.startsWith('门槛3'))t3=l.split('：')[1]||l.split(':')[1]||'';
-      else if(l.startsWith('时长')){
-        const n=parseInt((l.split('：')[1]||l.split(':')[1]||'').trim());
-        if([5,10,15,30].includes(n))dur=n;
-      }
-    });
-    if(t1)document.getElementById('dcT1').value=t1.trim();
-    if(t2)document.getElementById('dcT2').value=t2.trim();
-    if(t3)document.getElementById('dcT3').value=t3.trim();
-    selDur=dur;
-    renderDurGrid();
-    status.textContent='已拟好，可以直接改';
-  }catch(e){
-    status.textContent='';
-    alert('生成失败：'+e.message);
-  }finally{
-    btn.classList.remove('loading');
-    setTimeout(()=>{status.textContent=''},4000);
-  }
+function applyThresholdText(text){
+  const lines=text.split('\n').map(l=>l.trim()).filter(Boolean);
+  let t1='',t2='',t3='',dur=10;
+  lines.forEach(l=>{
+    if(l.startsWith('门槛1'))t1=l.split('：')[1]||l.split(':')[1]||'';
+    else if(l.startsWith('门槛2'))t2=l.split('：')[1]||l.split(':')[1]||'';
+    else if(l.startsWith('门槛3'))t3=l.split('：')[1]||l.split(':')[1]||'';
+    else if(l.startsWith('时长')){
+      const n=parseInt((l.split('：')[1]||l.split(':')[1]||'').trim());
+      if([5,10,15,30].includes(n))dur=n;
+    }
+  });
+  if(!t1&&!t2){alert('没能从这版内容里解析出门槛，回到对话里让AI按格式重新给一版');return}
+  if(t1)document.getElementById('dcT1').value=t1.trim();
+  if(t2)document.getElementById('dcT2').value=t2.trim();
+  if(t3)document.getElementById('dcT3').value=t3.trim();
+  selDur=dur;
+  renderDurGrid();
 }
 
 function startDecision(){
@@ -2240,60 +2164,43 @@ function renderDecisions(){
 }
 
 function markOutcome(id){
-  const text=prompt('这次随便定的选择，结果还行吗？（写一句大白话就行）');
-  if(!text||!text.trim())return;
-  const d=decisions.find(x=>x.id===id);
-  if(!d)return;
-  d.outcome=text.trim();
-  sv('decisions',decisions);
-  renderDecisions();
+  showPrompt('这次随便定的选择，结果还行吗？（写一句大白话就行）','',(text)=>{
+    if(!text)return;
+    const d=decisions.find(x=>x.id===id);
+    if(!d)return;
+    d.outcome=text;
+    sv('decisions',decisions);
+    renderDecisions();
+  },'结果怎么样');
 }
 
 /* ============ 任 : big task auto-decompose ============ */
-async function genProjectAI(){
+function genProjectAI(){
   const title=document.getElementById('prTitle').value.trim();
   if(!title){alert('先写这个大任务是什么');return}
   const key=getApiKey();
   if(!key){openSettings();return}
+  openConsult('project',{title});
+}
 
-  const btn=document.getElementById('btnPrAI');
-  const status=document.getElementById('prAiStatus');
-  btn.classList.add('loading');
-  status.textContent='拆解中…';
+function applyProjectText(text,title){
+  const subtasks=text.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>({
+    id:Date.now()+Math.random(),
+    text:l.replace(/^[\d.\-、）)]+\s*/,''),
+    done:false,
+    note:''
+  }));
+  if(!subtasks.length){alert('没能解析出步骤，回到对话里让AI重新给一版');return}
 
-  try{
-    const text=await callClaude(key,`把这个大任务拆成一串具体的、可以逐个打勾完成的小任务："${title}"
-要求：
-1. 拆成5-10个步骤，按顺序排列，前面的是后面的基础
-2. 每一步要具体到"做了就知道做没做"，不要写"好好学习"这种模糊的话
-3. 每一步单独一行，前面不用编号、不用符号，直接写内容
-4. 不要开场白，不要总结，只输出步骤本身`,600);
-
-    const subtasks=text.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>({
-      id:Date.now()+Math.random(),
-      text:l.replace(/^[\d.\-、）)]+\s*/,''),
-      done:false,
-      note:''
-    }));
-    if(!subtasks.length){throw new Error('没能解析出步骤，换个说法再试一次')}
-
-    projects.unshift({
-      id:Date.now(),
-      title,
-      subtasks,
-      createdAt:Date.now()
-    });
-    sv('projects',projects);
-    document.getElementById('prTitle').value='';
-    status.textContent='已拆好';
-    renderProjects();
-  }catch(e){
-    status.textContent='';
-    alert('拆解失败：'+e.message);
-  }finally{
-    btn.classList.remove('loading');
-    setTimeout(()=>{status.textContent=''},4000);
-  }
+  projects.unshift({
+    id:Date.now(),
+    title,
+    subtasks,
+    createdAt:Date.now()
+  });
+  sv('projects',projects);
+  document.getElementById('prTitle').value='';
+  renderProjects();
 }
 
 function renderProjects(){
@@ -2347,18 +2254,19 @@ function editSubtaskNote(projectId,subId){
   if(!p)return;
   const s=p.subtasks.find(x=>String(x.id)===String(subId));
   if(!s)return;
-  const note=prompt('有什么困扰/想法，随手写：',s.note||'');
-  if(note===null)return;
-  s.note=note.trim();
-  sv('projects',projects);
-  renderProjects();
+  showPrompt('有什么困扰/想法，随手写：',s.note||'',(note)=>{
+    s.note=note;
+    sv('projects',projects);
+    renderProjects();
+  },'随手记一笔');
 }
 
 function delProject(id){
-  if(!confirm('删除这个大任务？'))return;
-  projects=projects.filter(x=>x.id!==id);
-  sv('projects',projects);
-  renderProjects();
+  showConfirm('删除这个大任务？',()=>{
+    projects=projects.filter(x=>x.id!==id);
+    sv('projects',projects);
+    renderProjects();
+  });
 }
 
 async function genProjectReviewAI(projectId){
@@ -2563,7 +2471,163 @@ function resetTimebox(){
 function openModal(id){document.getElementById(id).classList.add('show')}
 function closeModal(id){document.getElementById(id).classList.remove('show')}
 
+/* ============ generic confirm/prompt modals — replace native confirm()/prompt(),
+   which silently fail in some in-app browsers (WeChat etc.) ============ */
+function showConfirm(message,onYes){
+  document.getElementById('confirmMsg').textContent=message;
+  window.__confirmYes=onYes;
+  openModal('modConfirm');
+}
+function confirmModalYes(){
+  closeModal('modConfirm');
+  const fn=window.__confirmYes;
+  window.__confirmYes=null;
+  if(fn)fn();
+}
+function confirmModalCancel(){
+  closeModal('modConfirm');
+  window.__confirmYes=null;
+}
+
+function showPrompt(message,defaultVal,onSubmit,title){
+  document.getElementById('promptTitle').textContent=title||'请 填 写';
+  document.getElementById('promptMsg').textContent=message;
+  document.getElementById('promptInput').value=defaultVal||'';
+  window.__promptSubmit=onSubmit;
+  openModal('modPrompt');
+  setTimeout(()=>{const el=document.getElementById('promptInput');if(el)el.focus()},300);
+}
+function promptModalSubmit(){
+  const val=document.getElementById('promptInput').value.trim();
+  closeModal('modPrompt');
+  const fn=window.__promptSubmit;
+  window.__promptSubmit=null;
+  if(fn)fn(val);
+}
+function promptModalCancel(){
+  closeModal('modPrompt');
+  window.__promptSubmit=null;
+}
+
 /* ============ utils ============ */
+/* ============ AI 商量: consult-before-commit for framework/threshold/project drafts ============
+   核心思路：每次AI回复都要求它在固定标记"---最新版本---"之后重新完整给出当前版本，
+   前面部分可以自由讨论/给建议。确认时只取标记之后的最新内容，不需要AI每次输出都"干净"。
+============================================================================== */
+const CONSULT_MARKER='---最新版本---';
+let consultCtx=null;
+
+function buildConsultPrompt(type,ctx){
+  if(type==='frame'){
+    return `给"${ctx.topic}"这个主题写一个粗糙的学习框架草稿。可以先简短说说你的思路（1-2句话），然后另起一行写"${CONSULT_MARKER}"，之后完整给出框架内容：只列4-7个模块/章节，每个模块一句话说清楚是什么，不用展开细节，这只是会被锁定的草稿，粗糙就好，不要用markdown标题符号。
+之后如果我提修改意见，你可以简短回应/讨论，但每次回复都要重新在"${CONSULT_MARKER}"之后完整给出当前版本的框架（哪怕内容不变也要重写一遍），方便我随时确认最终版本。`;
+  }
+  if(type==='threshold'){
+    return `我在纠结这件事："${ctx.title}"。这是一个低风险、选错也容易改的日常小决定。
+可以先简短说说你的想法（1-2句话），然后另起一行写"${CONSULT_MARKER}"，之后严格按下面格式给出：
+门槛1：xxx
+门槛2：xxx
+门槛3：xxx（不需要就不写这行）
+时长：5（从5/10/15/30四个数字里选一个最合适的）
+门槛是"有没有都行"的最低要求，不是"越多越好"的理想条件，要能让人5分钟内选定一个选项。
+之后如果我提修改意见，每次回复依然要在"${CONSULT_MARKER}"之后重新完整给出当前版本。`;
+  }
+  if(type==='project'){
+    return `把这个大任务拆成一串具体的、可以逐个打勾完成的小任务："${ctx.title}"
+可以先简短说说拆解思路（1-2句话），然后另起一行写"${CONSULT_MARKER}"，之后给出5-10个步骤：按顺序排列、前面是后面的基础，每一步单独一行，前面不用编号符号，要具体到"做了就知道做没做"，不要写"好好学习"这种模糊的话。
+之后如果我提修改意见，每次回复依然要在"${CONSULT_MARKER}"之后重新完整给出当前版本的全部步骤。`;
+  }
+  return '';
+}
+
+function consultInitialLabel(type,ctx){
+  if(type==='frame')return `帮我起草「${ctx.topic}」的框架`;
+  if(type==='threshold')return `帮我拟「${ctx.title}」的门槛和时长`;
+  if(type==='project')return `帮我拆解「${ctx.title}」`;
+  return '开始';
+}
+
+function openConsult(type,ctx){
+  consultCtx={type,...ctx,messages:[]};
+  const titles={frame:'商 量 · 框 架',threshold:'商 量 · 门 槛',project:'商 量 · 拆 解'};
+  document.getElementById('consultTitle').textContent=titles[type]||'和 AI 商 量';
+  document.getElementById('consultChat').innerHTML='<div class="consult-empty">正在生成第一版…</div>';
+  document.getElementById('consultInput').value='';
+  openModal('modConsult');
+
+  const fullPrompt=buildConsultPrompt(type,ctx);
+  const label=consultInitialLabel(type,ctx);
+  consultCtx.messages.push({role:'user',content:fullPrompt,display:label});
+  runConsultTurn();
+}
+
+function renderConsultChat(){
+  const el=document.getElementById('consultChat');
+  if(!consultCtx||!consultCtx.messages.length){
+    el.innerHTML='<div class="consult-empty">还没有对话</div>';
+    return;
+  }
+  el.innerHTML=consultCtx.messages.map(m=>
+    `<div class="consult-msg ${m.role==='user'?'user':'ai'}">${esc(m.display!==undefined?m.display:m.content)}</div>`
+  ).join('');
+  el.scrollTop=el.scrollHeight;
+}
+
+async function runConsultTurn(){
+  const key=getApiKey();
+  if(!key){openSettings();return}
+  const btn=document.getElementById('btnConsultSend');
+  const status=document.getElementById('consultStatus');
+  btn.classList.add('loading');
+  status.textContent='思考中…';
+  renderConsultChat();
+
+  try{
+    const apiMessages=consultCtx.messages.map(m=>({role:m.role,content:m.content}));
+    const text=await callClaudeMessages(key,apiMessages,900);
+    consultCtx.messages.push({role:'assistant',content:text});
+    renderConsultChat();
+    status.textContent='';
+  }catch(e){
+    status.textContent='';
+    alert('失败：'+e.message);
+  }finally{
+    btn.classList.remove('loading');
+  }
+}
+
+function sendConsultMsg(){
+  if(!consultCtx)return;
+  const input=document.getElementById('consultInput');
+  const text=input.value.trim();
+  if(!text)return;
+  consultCtx.messages.push({role:'user',content:text});
+  input.value='';
+  runConsultTurn();
+}
+
+function confirmConsult(){
+  if(!consultCtx)return;
+  const lastAI=[...consultCtx.messages].reverse().find(m=>m.role==='assistant');
+  if(!lastAI){alert('还没有生成任何内容，先让它回复一次');return}
+  const idx=lastAI.content.indexOf(CONSULT_MARKER);
+  const finalText=idx>=0?lastAI.content.slice(idx+CONSULT_MARKER.length).trim():lastAI.content.trim();
+
+  if(consultCtx.type==='frame'){
+    document.getElementById('frText').value=finalText;
+  }else if(consultCtx.type==='threshold'){
+    applyThresholdText(finalText);
+  }else if(consultCtx.type==='project'){
+    applyProjectText(finalText,consultCtx.title);
+  }
+  closeConsult();
+}
+
+function closeConsult(){
+  closeModal('modConsult');
+  consultCtx=null;
+}
+
 function esc(s){
   const d=document.createElement('div');
   d.textContent=s;
@@ -2637,20 +2701,6 @@ init();
       el.insertAdjacentHTML('afterbegin', html);
     }
   });
-})();
-</script>
-
-
-<script id="pwa-yimiaozhong-setup">
-(function(){
-  document.title = '一秒钟';
-  const selectors = ['.app-title', '.brand-title', '.logo-title', '.title-main', '#appTitle', '[data-app-title]'];
-  selectors.forEach(sel => document.querySelectorAll(sel).forEach(el => { el.textContent = '一秒钟'; }));
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function(){
-      navigator.serviceWorker.register('./service-worker.js').catch(function(){});
-    });
-  }
 })();
 </script>
 
