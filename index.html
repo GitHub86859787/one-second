@@ -1329,12 +1329,7 @@ body, body *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline):no
     <div class="fld">
       <label class="fld-lbl">豆包 API Key</label>
       <input id="apiKeyInput" type="password" placeholder="在火山方舟「API Key管理」里创建">
-      <div class="fld-note">去 console.volcengine.com 搜"火山方舟"，左侧找"API Key管理"创建。</div>
-    </div>
-    <div class="fld">
-      <label class="fld-lbl">模型 ID</label>
-      <input id="doubaoEndpointInput" type="text" placeholder="doubao-seed-1-6-flash-250828">
-      <div class="fld-note">不用创建接入点，模型详情页"Model ID"那一行复制过来就行，比如 doubao-seed-1-6-flash-250828。</div>
+      <div class="fld-note">去 console.volcengine.com 搜"火山方舟"，左侧找"API Key管理"创建，粘贴进来就行，模型不用你管。</div>
     </div>
     <button class="btn btn-strong" onclick="saveApiKey()">保 存</button>
     <button class="btn" style="margin-top:10px" onclick="clearApiKey()">清 除 已 保 存 的 key</button>
@@ -1716,26 +1711,21 @@ let frDraftTopic='';
 
 /* ============ settings: API key lives only in this device's localStorage ============ */
 function getApiKey(){return localStorage.getItem('shi.apiKey')||''}
-function getDoubaoModel(){return localStorage.getItem('shi.doubaoModel')||''}
+// 模型写死在这里，用户不用管。以后这个型号下线了，改这一行就行。
+const DOUBAO_MODEL='doubao-seed-1-6-flash-250828';
 function openSettings(){
   document.getElementById('apiKeyInput').value=getApiKey();
-  document.getElementById('doubaoEndpointInput').value=getDoubaoModel()||'doubao-seed-1-6-flash-250828';
   openModal('modSettings');
 }
 function saveApiKey(){
   const k=document.getElementById('apiKeyInput').value.trim();
-  const m=document.getElementById('doubaoEndpointInput').value.trim();
   if(!k){alert('先粘贴你的key');return}
-  if(!m){alert('模型ID也要填，不然不知道调哪个模型');return}
   localStorage.setItem('shi.apiKey',k);
-  localStorage.setItem('shi.doubaoModel',m);
   closeModal('modSettings');
 }
 function clearApiKey(){
   localStorage.removeItem('shi.apiKey');
-  localStorage.removeItem('shi.doubaoModel');
   document.getElementById('apiKeyInput').value='';
-  document.getElementById('doubaoEndpointInput').value='';
   alert('已清除。现在这个文件里不含任何key，可以放心分享。');
 }
 
@@ -1795,8 +1785,6 @@ async function callClaude(key,userText,maxTokens){
 async function callClaudeMessages(key,messages,maxTokens){
   // 豆包(火山方舟) Chat Completions接口，预置推理服务可直接用模型ID调用，不用创建接入点
   // 文档: https://www.volcengine.com/docs/82379/1494384
-  const model=getDoubaoModel();
-  if(!model){throw new Error('还没填模型ID，去设置里填一下')}
   const res=await fetch('https://ark.cn-beijing.volces.com/api/v3/chat/completions',{
     method:'POST',
     headers:{
@@ -1804,7 +1792,7 @@ async function callClaudeMessages(key,messages,maxTokens){
       'Authorization':'Bearer '+key
     },
     body:JSON.stringify({
-      model:model,
+      model:DOUBAO_MODEL,
       max_tokens:maxTokens||600,
       messages:messages
     })
