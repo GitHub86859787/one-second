@@ -4,8 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#F5DFD1">
+<script>
+(function(){
+  var KEY_PREFIX='shi.viewport.v1.';
+  function isStandalone(){
+    return !!(window.navigator.standalone ||
+      (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches) ||
+      (window.matchMedia&&window.matchMedia('(display-mode: fullscreen)').matches));
+  }
+  function profile(){
+    var sw=Math.round((window.screen&&window.screen.width)||0);
+    var sh=Math.round((window.screen&&window.screen.height)||0);
+    var dpr=Math.round((window.devicePixelRatio||1)*100);
+    return Math.min(sw,sh)+'x'+Math.max(sw,sh)+'@'+dpr+(isStandalone()?'.app':'.web');
+  }
+  window.__AppViewportProfile=profile;
+  window.__AppViewportKey=KEY_PREFIX+profile();
+  try{
+    var saved=JSON.parse(localStorage.getItem(window.__AppViewportKey)||'null');
+    if(saved&&saved.h&&saved.h>500){
+      document.documentElement.style.setProperty('--app-height',Math.ceil(saved.h)+'px');
+      window.__AppInitialVH=Math.ceil(saved.h);
+    }
+  }catch(e){}
+})();
+</script>
 <title>始</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=ZCOOL+KuaiLe&family=Schoolbell&display=swap" rel="stylesheet">
@@ -22,13 +47,13 @@
   --ink-rgb:51,65,58;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:var(--sc-bg);height:100%;overflow:hidden;transition:background .8s ease}
+html{background:var(--sc-bg);height:100%;height:-webkit-fill-available;overflow:hidden;overscroll-behavior:none;transition:background .8s ease;--app-height:100dvh;--bg-extra:4px}
 html,body{width:100%;touch-action:pan-y}
-body{height:100vh;height:100dvh;font-family:'Fredoka','ZCOOL KuaiLe',-apple-system,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;background:var(--sc-bg);position:relative;overflow:hidden;color:var(--ink);transition:background .8s ease}
+body{height:var(--app-height);min-height:100vh;min-height:-webkit-fill-available;min-height:var(--app-height);font-family:'Fredoka','ZCOOL KuaiLe',-apple-system,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;background:var(--sc-bg);position:relative;overflow:hidden;overscroll-behavior:none;color:var(--ink);transition:background .8s ease}
 input,textarea{-webkit-user-select:text;user-select:text;font-family:inherit;color:var(--ink);background:none;border:none;outline:none}
 
 /* ============ background ============ */
-.gradient-bg{position:fixed;inset:0;z-index:0;overflow:hidden}
+.gradient-bg{position:fixed;top:0;left:0;right:0;bottom:auto;width:100%;height:calc(var(--app-height) + var(--bg-extra));min-height:calc(var(--app-height) + var(--bg-extra));z-index:0;overflow:hidden}
 .layer{position:absolute;border-radius:50%;filter:blur(110px);opacity:.55;transition:background .8s ease}
 .l0{width:340px;height:340px;top:-60px;left:-80px;background:var(--sc-l0);animation:f0 16s ease-in-out infinite alternate}
 .l1{width:300px;height:300px;bottom:-40px;right:-60px;background:var(--sc-l1);opacity:.5;animation:f1 19s ease-in-out infinite alternate}
@@ -107,7 +132,11 @@ body[data-page="Observe"] .fx-fireflies{opacity:1}
   background-size:120px}
 
 /* ============ shell ============ */
-.app{position:relative;z-index:5;height:100vh;height:100dvh;display:flex;flex-direction:column;max-width:440px;margin:0 auto}
+.app{position:relative;z-index:5;height:var(--app-height);min-height:var(--app-height);max-height:var(--app-height);overflow:hidden;display:flex;flex-direction:column;max-width:440px;margin:0 auto}
+.chain-strip{margin:0 16px 8px;padding:9px 12px;border-radius:16px;background:rgba(255,255,255,.42);border:1px solid rgba(var(--ink-rgb),.08);flex-shrink:0}
+.chain-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.chain-name{font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chain-new{font-size:11px;color:var(--sc-accent);cursor:pointer}
+.chain-path{display:flex;align-items:center;gap:3px;margin-top:7px}.chain-stage{flex:1;text-align:center;font-size:11px;padding:5px 2px;border-radius:9px;color:rgba(var(--ink-rgb),.42);cursor:pointer}.chain-stage.done{color:var(--sc-accent)}.chain-stage.now{background:rgba(var(--sc-accent-rgb),.15);color:var(--sc-accent)}
+.chain-next{font-size:11px;color:rgba(var(--ink-rgb),.55);margin-top:6px;line-height:1.45}
 .hdr{padding:calc(env(safe-area-inset-top,0px) + 26px) 24px 8px;text-align:center;flex-shrink:0;position:relative}
 .hdr-c{font-family:'ZCOOL KuaiLe',sans-serif;font-weight:400;font-size:42px;letter-spacing:.08em;color:var(--sc-accent);transition:color .6s ease;line-height:1}
 .hdr-sub{font-family:'Fredoka',sans-serif;font-style:normal;font-weight:500;font-size:13px;letter-spacing:.15em;color:rgba(var(--ink-rgb),.5);margin-top:4px}
@@ -967,11 +996,13 @@ body, body *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline):no
     <div class="hdr-sub" id="hdrSub">begin, not perfect</div>
     <div class="hdr-time" id="hdrShichen"></div>
   </div>
+  <div class="chain-strip" id="chainStrip"></div>
 
   <div class="main">
     <!-- ========== 始 : hypothesis cards ========== -->
     <div class="pg on" id="pgStart">
       <div class="overview-bar" id="overviewBar"></div>
+      <div class="card" id="nextStepGuide" style="padding:14px 16px;margin-bottom:14px"></div>
 
       <div class="card">
         <div class="card-hint">"实验"管的是结果出来后怎么解读（不评判自己）。"终点"管的是你怎么知道该停下来去看结果了——这两件事不冲突，做实验也需要一个"跑到哪算这次跑完了"的信号。</div>
@@ -1043,6 +1074,11 @@ body, body *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline):no
             <div class="dur-grid" id="reviewDurGrid"></div>
           </div>
 
+          <div class="fld">
+            <label class="fld-lbl">给自己多长时间完成最后编辑</label>
+            <div class="dur-grid" id="frameLockDurGrid"></div>
+          </div>
+
           <button class="btn btn-strong" onclick="startFrameLock()">开 始 15 分 钟</button>
         </div>
       </div>
@@ -1051,7 +1087,7 @@ body, body *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline):no
         <div class="card">
           <div class="timer-run">
             <div class="timer-digits" id="frDigits">15:00</div>
-            <div class="timer-label">编辑窗口 · 时间到自动封存</div>
+            <div class="timer-label" id="frTimerLabel">编辑窗口 · 时间到自动封存</div>
           </div>
           <div class="fld">
             <textarea id="frTextEditing" rows="8"></textarea>
@@ -1202,6 +1238,11 @@ body, body *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline):no
         <div id="sparkHistList"></div>
       </div>
 
+      <div id="stuckHistWrap" style="display:none">
+        <div class="sec-title"><span class="dot"></span>卡住记录</div>
+        <div id="stuckHistList"></div>
+      </div>
+
       <div id="reviewHistWrap" style="display:none">
         <div class="sec-title"><span class="dot"></span>复盘记录</div>
         <div class="card-hint" style="margin:0 0 12px">这些是某个时间点的观察，不是固定不变的结论。</div>
@@ -1272,6 +1313,7 @@ body, body *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline):no
     <div class="card-hint" style="margin-bottom:14px">基于你已有的记录生成，只说数据里能看到的规律，不贴标签。这是这个时间点的一次观察，不代表以后一直是这样。</div>
     <div id="reviewContent" style="font-size:13px;line-height:1.9;color:var(--ink);white-space:pre-wrap;margin-bottom:16px"></div>
     <button class="btn btn-strong" onclick="saveReview()">保 存 这 次 复 盘</button>
+    <button class="btn" style="margin-top:10px" onclick="genNextExperimentAI()">基于观察，设计一个小实验</button>
   </div>
 </div>
 
@@ -1284,13 +1326,16 @@ body, body *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline):no
     <div class="modal-title" id="consultTitle">和 AI 商 量</div>
     <div id="consultChat" class="consult-chat"></div>
     <div class="fld">
-      <textarea id="consultInput" placeholder="有什么想法/建议，跟它说说" rows="2"></textarea>
+      <textarea id="consultInput" placeholder="继续补充、回答它的问题，或提出不同意见" rows="2"></textarea>
     </div>
     <div class="ai-row" style="margin-bottom:14px">
       <button class="btn-ai" id="btnConsultSend" onclick="sendConsultMsg(false)">发 送</button>
+      <button class="btn-ai" id="btnConsultDraft" onclick="requestConsultDraft()">整理最终版</button>
+      <button class="btn-ai" onclick="summarizeConsult()">总结共识</button>
+      <button class="btn-ai" onclick="checkConsultDraft()">检查这版</button>
       <span class="ai-status" id="consultStatus"></span>
     </div>
-    <button class="btn btn-strong" onclick="confirmConsult()">✓ 就用这版，填入</button>
+    <button class="btn btn-strong" onclick="confirmConsult()">✓ 确认最终版，填入</button>
   </div>
 </div>
 
@@ -1393,7 +1438,48 @@ body, body *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline):no
         <div class="chk-hint">大概率答案是——什么都不会发生。</div>
       </div>
     </div>
-    <button class="btn btn-strong" onclick="closeModal('modStuck')" style="margin-top:8px">好，我知道了</button>
+    <div class="fld" style="margin-top:14px">
+      <label class="fld-lbl">我刚才在做什么</label>
+      <input id="stuckDoing" placeholder="例如：整理项目资料">
+    </div>
+    <div class="fld">
+      <label class="fld-lbl">主要卡在哪里</label>
+      <select id="stuckType">
+        <option value="太累了">太累了</option><option value="任务太大">任务太大</option>
+        <option value="标准不清">标准不清</option><option value="不知道下一步">不知道下一步</option>
+        <option value="害怕结果不好">害怕结果不好</option><option value="在和别人比较">在和别人比较</option>
+        <option value="其他">其他</option>
+      </select>
+    </div>
+    <div class="fld">
+      <label class="fld-lbl">现在准备怎么处理</label>
+      <textarea id="stuckAction" rows="2" placeholder="例如：把下一步缩成只整理三个文件"></textarea>
+    </div>
+    <button class="btn btn-strong" onclick="saveStuckRecord()" style="margin-top:8px">记下来，再决定继续或停下</button>
+  </div>
+</div>
+
+<div class="modal" id="modNewChain">
+  <div class="modal-bg" onclick="closeModal('modNewChain')"></div><div class="modal-box">
+    <div class="modal-close" onclick="closeModal('modNewChain')">✕</div><div class="modal-title">开始一条行动链</div>
+    <div class="fld"><label class="fld-lbl">我想处理的主题</label><input id="chainTitleInput" placeholder="例如：学心理学 / 完成论文"></div>
+    <div class="card-hint" style="margin-bottom:10px">从你现在真正所在的位置开始，不必强行走完所有阶段。</div>
+    <button class="btn" onclick="createChainFrom('Frame')">还没有方向 → 从框开始</button>
+    <button class="btn" style="margin-top:8px" onclick="createChainFrom('Project')">已有大任务 → 从任开始</button>
+    <button class="btn" style="margin-top:8px" onclick="createChainFrom('Start')">已知下一步 → 从始开始</button>
+    <button class="btn" style="margin-top:8px" onclick="createChainFrom('Choose')">只是一个决定 → 从择开始</button>
+  </div>
+</div>
+
+<div class="modal" id="modRouteObserve">
+  <div class="modal-bg" onclick="closeModal('modRouteObserve')"></div><div class="modal-box">
+    <div class="modal-close" onclick="closeModal('modRouteObserve')">✕</div><div class="modal-title">这次观察指向哪里？</div>
+    <div class="card-hint" style="margin-bottom:12px">不要重新做一整套计划，只调整真正出问题的那一层。</div>
+    <button class="btn btn-strong" onclick="routeAfterObserve('continue')">有效，继续项目下一步</button>
+    <button class="btn" style="margin-top:8px" onclick="routeAfterObserve('Start')">行动太大/标准不清 → 始</button>
+    <button class="btn" style="margin-top:8px" onclick="routeAfterObserve('Project')">步骤或顺序不对 → 任</button>
+    <button class="btn" style="margin-top:8px" onclick="routeAfterObserve('Choose')">方向出现分叉 → 择</button>
+    <button class="btn" style="margin-top:8px" onclick="routeAfterObserve('Frame')">整体范围不对 → 框</button>
   </div>
 </div>
 
@@ -1520,7 +1606,61 @@ let frames=ld('frames',[]);
 let reviews=ld('reviews',[]);
 let projects=ld('projects',[]);
 let sparks=ld('sparks',[]);
+let stuckRecords=ld('stuckRecords',[]);
+let actionChains=ld('actionChains',[]);
+let activeChainId=ld('activeChainId',null);
 let pendingCompleteId=null;
+let pendingProjectLink=null;
+let pendingDecisionContext=null;
+let lastReviewText='';
+
+const CHAIN_STAGES=['Frame','Choose','Project','Start','Observe'];
+const CHAIN_LABEL={Frame:'框',Choose:'择',Project:'任',Start:'始',Observe:'观'};
+function getActiveChain(){return actionChains.find(c=>String(c.id)===String(activeChainId))||null}
+function saveChains(){sv('actionChains',actionChains);sv('activeChainId',activeChainId);renderChainStrip()}
+function touchChain(chain,phase){if(!chain)return;chain.phase=phase||chain.phase;chain.updatedAt=Date.now();saveChains()}
+function ensureChain(title,startPhase){
+  let c=getActiveChain();
+  if(!c){c={id:Date.now(),title:title||'未命名主题',phase:startPhase||'Frame',createdAt:Date.now(),updatedAt:Date.now(),frameId:null,projectId:null,decisionIds:[],taskIds:[],logIds:[]};actionChains.unshift(c);activeChainId=c.id;saveChains()}
+  return c;
+}
+function migrateActionChains(){
+  if(actionChains.length){renderChainStrip();return}
+  frames.forEach(f=>{const c={id:Date.now()+Math.random(),title:f.topic,phase:'Frame',createdAt:f.lockedAt||Date.now(),updatedAt:Date.now(),frameId:f.id,projectId:null,decisionIds:[],taskIds:[],logIds:[]};f.chainId=c.id;actionChains.push(c)});
+  projects.forEach(p=>{let c=actionChains.find(x=>x.title===p.title)||null;if(!c){c={id:Date.now()+Math.random(),title:p.title,phase:'Project',createdAt:p.createdAt||Date.now(),updatedAt:Date.now(),frameId:null,projectId:p.id,decisionIds:[],taskIds:[],logIds:[]};actionChains.push(c)}p.chainId=c.id;c.projectId=p.id;c.phase='Project'});
+  tasks.forEach(t=>{const c=actionChains.find(x=>(t.projectId&&x.projectId===t.projectId)||(t.frameId&&x.frameId===t.frameId));if(c){t.chainId=c.id;c.taskIds.push(t.id);if(!t.done)c.phase='Start'}});
+  logs.forEach(l=>{const t=tasks.find(x=>x.id===l.taskId);const c=t&&actionChains.find(x=>String(x.id)===String(t.chainId));if(c){l.chainId=c.id;c.logIds.push(l.id)}});
+  if(actionChains.length){activeChainId=actionChains[0].id;sv('frames',frames);sv('projects',projects);sv('tasks',tasks);sv('logs',logs);saveChains()}else renderChainStrip();
+}
+function openNewChain(){document.getElementById('chainTitleInput').value='';openModal('modNewChain')}
+function createChainFrom(page){
+  const title=document.getElementById('chainTitleInput').value.trim();if(!title){alert('先写一个主题。');return}
+  const c={id:Date.now(),title,phase:page,createdAt:Date.now(),updatedAt:Date.now(),frameId:null,projectId:null,decisionIds:[],taskIds:[],logIds:[]};
+  actionChains.unshift(c);activeChainId=c.id;saveChains();closeModal('modNewChain');
+  if(page==='Frame')document.getElementById('frTopic').value=title;
+  if(page==='Project')document.getElementById('prTitle').value=title;
+  if(page==='Start')document.getElementById('inTitle').value=title;
+  if(page==='Choose')document.getElementById('dcTitle').value=title;
+  goPage(page);window.scrollTo(0,0);
+}
+function selectChain(id){activeChainId=id;saveChains();const c=getActiveChain();if(c)goPage(c.phase||'Start')}
+function chainGo(page){const c=getActiveChain();if(c)touchChain(c,page);goPage(page)}
+function invokeDecision(){const c=getActiveChain();if(!c){openNewChain();return}pendingDecisionContext={chainId:c.id,returnPage:c.phase||'Project'};document.getElementById('dcTitle').value='';goPage('Choose')}
+function renderChainStrip(){
+  const el=document.getElementById('chainStrip');if(!el)return;const c=getActiveChain();
+  if(!c){el.innerHTML=`<div class="chain-top"><div class="chain-name">还没有行动链</div><div class="chain-new" onclick="openNewChain()">＋开始</div></div><div class="chain-next">从你现在所在的位置开始，系统会把后续步骤串起来。</div>`;return}
+  const completed={Frame:!!c.frameId,Choose:(c.decisionIds||[]).length>0,Project:!!c.projectId,Start:(c.taskIds||[]).length>0,Observe:(c.logIds||[]).length>0};
+  const next=chainNextText(c);
+  el.innerHTML=`<div class="chain-top"><select class="chain-name" style="max-width:74%;background:none;border:none;outline:none" onchange="selectChain(this.value)">${actionChains.map(x=>`<option value="${x.id}" ${String(x.id)===String(c.id)?'selected':''}>${esc(x.title)}</option>`).join('')}</select><div class="chain-new" onclick="openNewChain()">＋新链</div></div><div class="chain-path">${CHAIN_STAGES.map(s=>`<div class="chain-stage ${completed[s]?'done':''} ${c.phase===s?'now':''}" onclick="chainGo('${s}')">${CHAIN_LABEL[s]}</div>`).join('')}</div><div class="chain-next">${esc(next)} · <span onclick="invokeDecision()" style="color:var(--sc-accent);cursor:pointer">遇到分叉，调用“择”</span></div>`;
+}
+function chainNextText(c){
+  if(c.phase==='Frame'&&!c.frameId)return'当前：确定地图与边界';
+  if(!c.projectId)return'下一步：把确定的方向变成项目路径';
+  const p=projects.find(x=>x.id===c.projectId),s=p&&p.subtasks.find(x=>!x.done);
+  if(s)return'当前一步：'+s.text;
+  if((c.logIds||[]).length)return'项目步骤已完成，去“观”判断是否需要调整';
+  return'继续推进这条行动链';
+}
 
 /* ============ nav ============ */
 function goPage(p){
@@ -1529,10 +1669,11 @@ function goPage(p){
   document.querySelectorAll('.nb').forEach(e=>e.classList.remove('on'));
   document.getElementById('pg'+p).classList.add('on');
   document.getElementById('nav'+p).classList.add('on');
-  if(p==='Observe'){renderLogs();renderReviewHist();renderSparks();}
+  if(p==='Observe'){renderLogs();renderReviewHist();renderSparks();renderStuckRecords();}
   if(p==='Choose')renderDecisions();
   if(p==='Frame')renderFrames();
   if(p==='Project')renderProjects();
+  renderChainStrip();
 }
 
 /* ============ 始 : hypothesis cards ============ */
@@ -1545,13 +1686,21 @@ function addTask(){
     alert('三个空都要填 — 把模糊的想法，变成看得见的终点和今天的一步。');
     return;
   }
+  const taskId=Date.now();
+  const linkedChain=pendingProjectLink?actionChains.find(c=>c.projectId===pendingProjectLink.projectId):getActiveChain();
+  const chain=linkedChain||ensureChain(title,'Start');
   tasks.unshift({
-    id:Date.now(),
+    id:taskId,
     title,end,today,
     frameId:frameId?Number(frameId):null,
+    projectId:pendingProjectLink?pendingProjectLink.projectId:null,
+    subtaskId:pendingProjectLink?pendingProjectLink.subtaskId:null,
+    chainId:chain?chain.id:null,
     done:false,
     createdAt:Date.now()
   });
+  if(chain){chain.taskIds=chain.taskIds||[];chain.taskIds.unshift(taskId);chain.phase='Start';chain.updatedAt=Date.now();activeChainId=chain.id;saveChains()}
+  pendingProjectLink=null;
   sv('tasks',tasks);
   document.getElementById('inTitle').value='';
   document.getElementById('inEnd').value='';
@@ -1587,6 +1736,23 @@ function updateOverviewBar(){
     <div class="ov-item"><div class="ov-num">${activeCount}</div><div class="ov-lbl">进行中的假设</div></div>
     <div class="ov-item"><div class="ov-num">${dueFrames}</div><div class="ov-lbl">框架该复查了</div></div>
   `;
+  renderNextStepGuide();
+}
+
+function renderNextStepGuide(){
+  const el=document.getElementById('nextStepGuide');if(!el)return;
+  const nextProject=projects.find(p=>p.subtasks&&p.subtasks.some(s=>!s.done));
+  const nextSub=nextProject&&nextProject.subtasks.find(s=>!s.done);
+  const due=frames.find(f=>f.reviewAt&&Date.now()>=f.reviewAt);
+  if(nextProject&&nextSub){
+    el.innerHTML=`<div class="card-hint">现在可以继续</div><div class="task-title">${esc(nextProject.title)}</div><div class="task-today">下一步：${esc(nextSub.text)}</div><button class="btn-ai" style="margin-top:10px" onclick="startSubtaskToday(${nextProject.id},'${nextSub.id}')">今天做这一步</button>`;
+    return;
+  }
+  if(due){
+    el.innerHTML=`<div class="card-hint">有一份框架到复查时间了</div><div class="task-title">${esc(due.topic)}</div><button class="btn-ai" style="margin-top:10px" onclick="goPage('Frame')">去看看实际哪里需要调整</button>`;
+    return;
+  }
+  el.innerHTML=`<div class="card-hint" style="margin-bottom:8px">你现在遇到什么？</div><div class="fr-actions"><div class="fr-action" onclick="goPage('Frame')">没方向 → 框</div><div class="fr-action" onclick="goPage('Choose')">在纠结 → 择</div><div class="fr-action" onclick="goPage('Project')">任务太大 → 任</div><div class="fr-action" onclick="goPage('Observe')">做完或卡住 → 观</div></div>`;
 }
 
 function renderTasks(){
@@ -1602,6 +1768,9 @@ function renderTasks(){
   }
   list.innerHTML=shown.map(t=>{
     const fr=t.frameId?frames.find(f=>f.id===t.frameId):null;
+    const sourceProject=t.projectId?projects.find(p=>p.id===t.projectId):null;
+    const sourceSub=sourceProject&&sourceProject.subtasks.find(s=>String(s.id)===String(t.subtaskId));
+    const shownTitle=sourceSub?(sourceProject.title+'：'+sourceSub.text):t.title;
     const doneMark=t.done?`<div class="task-check done"></div>`:`<div class="task-check" onclick="requestComplete(${t.id})"></div>`;
     return `
     <div class="task exp">
@@ -1609,7 +1778,8 @@ function renderTasks(){
       <div class="task-top">
         ${doneMark}
         <div class="task-body">
-          <div class="task-title ${t.done?'done':''}">${esc(t.title)}</div>
+          <div class="task-title ${t.done?'done':''}">${esc(shownTitle)}</div>
+          ${sourceSub?`<div class="task-frame-link">来自项目步骤 · 修改项目时这里会同步</div>`:''}
           ${fr?`<div class="task-frame-link">📐 ${esc(fr.topic)}</div>`:''}
           <div class="task-end">终点：${esc(t.end)}</div>
           <div class="task-today">今天：${esc(t.today)}</div>
@@ -1694,14 +1864,25 @@ function confirmComplete(){
     logs.unshift({
       id:Date.now(),
       title:t.title,
+      taskId:t.id,
+      chainId:t.chainId||null,
       observations:[obs1,obs2,obs3],
       feel:feel||'',
       date:Date.now()
     });
     sv('logs',logs);
+    const newLog=logs[0];
+    const chain=actionChains.find(c=>String(c.id)===String(t.chainId));
+    if(chain){chain.logIds=chain.logIds||[];chain.logIds.unshift(newLog.id);chain.phase='Observe';activeChainId=chain.id;saveChains()}
+    if(t.projectId&&t.subtaskId){
+      const p=projects.find(x=>x.id===t.projectId);
+      const s=p&&p.subtasks.find(x=>String(x.id)===String(t.subtaskId));
+      if(s){s.done=true;s.completedViaTask=t.id;sv('projects',projects)}
+    }
   }
   closeModal('modComplete');
   renderTasks();
+  openModal('modRouteObserve');
 }
 
 /* ============ 框 : framework + 15-min lock ============ */
@@ -1733,7 +1914,7 @@ function clearApiKey(){
 function exportData(){
   const payload={
     exportedAt:new Date().toISOString(),
-    tasks,logs,decisions,frames,reviews,projects
+    tasks,logs,decisions,frames,reviews,projects,sparks,stuckRecords,actionChains,activeChainId
   };
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);
@@ -1767,7 +1948,11 @@ function importData(evt){
       frames=data.frames||[];
       reviews=data.reviews||[];
       projects=data.projects||[];
-      sv('tasks',tasks);sv('logs',logs);sv('decisions',decisions);sv('frames',frames);sv('reviews',reviews);sv('projects',projects);
+      sparks=data.sparks||[];
+      stuckRecords=data.stuckRecords||[];
+      actionChains=data.actionChains||[];
+      activeChainId=data.activeChainId||null;
+      sv('tasks',tasks);sv('logs',logs);sv('decisions',decisions);sv('frames',frames);sv('reviews',reviews);sv('projects',projects);sv('sparks',sparks);sv('stuckRecords',stuckRecords);sv('actionChains',actionChains);sv('activeChainId',activeChainId);
       renderTasks();renderFrames();renderDecisions();renderLogs();renderProjects();refreshFrameLinkOptions();updateOverviewBar();
       alert('导入完成。');
       closeModal('modSettings');
@@ -1794,6 +1979,7 @@ async function callClaudeMessages(key,messages,maxTokens){
     body:JSON.stringify({
       model:DOUBAO_MODEL,
       max_tokens:maxTokens||600,
+      reasoning_effort:'medium',
       messages:messages
     })
   });
@@ -1817,6 +2003,7 @@ function genFrameworkAI(){
 }
 
 let reviewDays=14; // default: 两周后提醒复查
+let frameLockMinutes=15;
 
 function renderReviewDurGrid(){
   const opts=[{d:7,l:'1周'},{d:14,l:'2周'},{d:30,l:'1个月'},{d:0,l:'不确定'}];
@@ -1825,6 +2012,14 @@ function renderReviewDurGrid(){
       <div class="dur-num" style="font-size:14px">${o.l}</div>
     </div>
   `).join('');
+}
+
+function renderFrameLockDurGrid(){
+  const opts=[5,15,30];
+  document.getElementById('frameLockDurGrid').innerHTML=opts.map(m=>`
+    <div class="dur-opt ${m===frameLockMinutes?'sel':''}" onclick="frameLockMinutes=${m};renderFrameLockDurGrid()">
+      <div class="dur-num">${m}</div><div class="dur-unit">分钟</div>
+    </div>`).join('');
 }
 
 function normTopic(s){return s.toLowerCase().replace(/[\s，。、·-]/g,'')}
@@ -1870,7 +2065,8 @@ function actuallyStartFrameLock(topic,text){
   document.getElementById('frTextEditing').value=text;
   document.getElementById('frameSetup').style.display='none';
   document.getElementById('frameRun').style.display='block';
-  frEndAt=Date.now()+15*60*1000;
+  frEndAt=Date.now()+frameLockMinutes*60*1000;
+  document.getElementById('frTimerLabel').textContent=frameLockMinutes+'分钟编辑窗口 · 时间到自动封存';
   tickFrame();
   frTimer=setInterval(tickFrame,1000);
 }
@@ -1887,14 +2083,18 @@ function sealFrameNow(){
   clearInterval(frTimer);
   const text=document.getElementById('frTextEditing').value.trim();
   const rd=window.__frReviewDays||0;
+  const frameId=Date.now();
+  const chain=getActiveChain()||ensureChain(frDraftTopic,'Frame');
   frames.unshift({
-    id:Date.now(),
+    id:frameId,
     topic:frDraftTopic,
     text,
+    chainId:chain?chain.id:null,
     lockedAt:Date.now(),
     reviewAt:rd?Date.now()+rd*24*60*60*1000:null,
     history:[]
   });
+  if(chain){chain.title=frDraftTopic;chain.frameId=frameId;chain.phase='Project';chain.updatedAt=Date.now();activeChainId=chain.id;saveChains()}
   sv('frames',frames);
   document.getElementById('frameSetup').style.display='block';
   document.getElementById('frameRun').style.display='none';
@@ -1905,6 +2105,9 @@ function sealFrameNow(){
   renderFrames();
   refreshFrameLinkOptions();
   updateOverviewBar();
+  showConfirm('框架已经成为这条行动链的地图。接下来把它变成一个可执行项目吗？',()=>{
+    document.getElementById('prTitle').value=frDraftTopic;goPage('Project');window.scrollTo(0,0);
+  });
 }
 
 function renderFrames(){
@@ -2030,7 +2233,9 @@ function rollRandom(){
   document.getElementById('rdResultTxt').textContent=(title?'「'+title+'」— ':'')+pick;
   document.querySelector('#randomSetup .card').style.display='none';
   document.getElementById('randomResult').style.display='block';
-  decisions.unshift({id:Date.now(),title:title||pick,thresholds:['随机选择：'+opts.join('、')],date:Date.now(),outcome:null});
+  const decisionId=Date.now();const chain=getActiveChain();
+  decisions.unshift({id:decisionId,title:title||pick,thresholds:['随机选择：'+opts.join('、')],date:Date.now(),outcome:null,chainId:chain?chain.id:null});
+  if(chain){chain.decisionIds=chain.decisionIds||[];chain.decisionIds.unshift(decisionId);saveChains()}
   sv('decisions',decisions);
 }
 
@@ -2124,8 +2329,15 @@ function lockDecision(){
   document.getElementById('chooseRun').style.display='none';
   document.getElementById('chooseLocked').style.display='block';
   document.getElementById('lockTxt').textContent='「'+d.title+'」— 就用现在想到的这个。';
-  decisions.unshift({id:Date.now(),title:d.title,thresholds:d.thresholds,date:Date.now()});
+  const decisionId=Date.now();
+  const chain=pendingDecisionContext?actionChains.find(c=>String(c.id)===String(pendingDecisionContext.chainId)):getActiveChain();
+  decisions.unshift({id:decisionId,title:d.title,thresholds:d.thresholds,date:Date.now(),chainId:chain?chain.id:null,returnPage:pendingDecisionContext?pendingDecisionContext.returnPage:null});
+  if(chain){chain.decisionIds=chain.decisionIds||[];chain.decisionIds.unshift(decisionId);chain.updatedAt=Date.now();activeChainId=chain.id;saveChains()}
   sv('decisions',decisions);
+  if(pendingDecisionContext){
+    const back=pendingDecisionContext.returnPage;pendingDecisionContext=null;
+    showConfirm('这个分叉已经处理完。回到原来的阶段继续吗？',()=>{touchChain(chain,back);resetDecision();goPage(back)});
+  }
 }
 
 function turnDecisionIntoTask(){
@@ -2196,12 +2408,16 @@ function applyProjectText(text,title){
   }));
   if(!subtasks.length){alert('没能解析出步骤，回到对话里让AI重新给一版');return}
 
+  const projectId=Date.now();
+  const chain=getActiveChain()||ensureChain(title,'Project');
   projects.unshift({
-    id:Date.now(),
+    id:projectId,
     title,
+    chainId:chain?chain.id:null,
     subtasks,
     createdAt:Date.now()
   });
+  if(chain){chain.title=chain.title||title;chain.projectId=projectId;chain.phase='Project';chain.updatedAt=Date.now();activeChainId=chain.id;saveChains()}
   sv('projects',projects);
   document.getElementById('prTitle').value='';
   renderProjects();
@@ -2225,6 +2441,13 @@ function renderProjects(){
           ${s.note?`<div class="sub-note">📝 ${esc(s.note)}</div>`:''}
         </div>
         <div class="sub-note-btn" onclick="editSubtaskNote(${p.id},'${s.id}')">✎</div>
+        <div class="sub-note-btn" onclick="startSubtaskToday(${p.id},'${s.id}')">始</div>
+      </div>
+      <div class="fr-actions" style="margin:2px 0 8px 28px">
+        <div class="fr-action" onclick="editSubtask(${p.id},'${s.id}')">编辑</div>
+        <div class="fr-action" onclick="splitSubtask(${p.id},'${s.id}')">拆小</div>
+        <div class="fr-action" onclick="moveSubtask(${p.id},'${s.id}',-1)">上移</div>
+        <div class="fr-action" onclick="moveSubtask(${p.id},'${s.id}',1)">下移</div>
       </div>
     `).join('');
     return `
@@ -2265,6 +2488,46 @@ function editSubtaskNote(projectId,subId){
   },'随手记一笔');
 }
 
+function startSubtaskToday(projectId,subId){
+  const p=projects.find(x=>x.id===projectId);
+  const s=p&&p.subtasks.find(x=>String(x.id)===String(subId));
+  if(!p||!s)return;
+  pendingProjectLink={projectId:p.id,subtaskId:s.id};
+  document.getElementById('inTitle').value=p.title+'：'+s.text;
+  document.getElementById('inEnd').value='完成“'+s.text+'”，并留下可以检查的结果';
+  document.getElementById('inToday').value=s.text;
+  goPage('Start');
+  window.scrollTo(0,0);
+}
+
+function editSubtask(projectId,subId){
+  const p=projects.find(x=>x.id===projectId);
+  const s=p&&p.subtasks.find(x=>String(x.id)===String(subId));
+  if(!s)return;
+  showPrompt('修改这个步骤：',s.text,(text)=>{if(text){s.text=text;sv('projects',projects);renderProjects()}},'编辑步骤');
+}
+
+function splitSubtask(projectId,subId){
+  const p=projects.find(x=>x.id===projectId);
+  const idx=p?p.subtasks.findIndex(x=>String(x.id)===String(subId)):-1;
+  if(idx<0)return;
+  showPrompt('每行写一个更小的步骤：',p.subtasks[idx].text,(text)=>{
+    const parts=text.split('\n').map(x=>x.trim()).filter(Boolean);
+    if(parts.length<2){alert('至少写两行，才算拆小。');return}
+    const made=parts.map((part,i)=>({id:Date.now()+i+Math.random(),text:part,done:false,note:''}));
+    p.subtasks.splice(idx,1,...made);sv('projects',projects);renderProjects();
+  },'拆成更小步骤');
+}
+
+function moveSubtask(projectId,subId,dir){
+  const p=projects.find(x=>x.id===projectId);
+  const idx=p?p.subtasks.findIndex(x=>String(x.id)===String(subId)):-1;
+  const to=idx+dir;
+  if(!p||idx<0||to<0||to>=p.subtasks.length)return;
+  [p.subtasks[idx],p.subtasks[to]]=[p.subtasks[to],p.subtasks[idx]];
+  sv('projects',projects);renderProjects();
+}
+
 function delProject(id){
   showConfirm('删除这个大任务？',()=>{
     projects=projects.filter(x=>x.id!==id);
@@ -2294,6 +2557,7 @@ ${subText}
 1. 哪些步骤顺利、哪些卡住了，如果笔记里有具体困扰，直接引用
 2. 完成度和笔记内容之间有没有值得注意的关联
 不用给建议，如实反映。用简体中文，不用markdown符号，200字以内。`,500);
+    lastReviewText=text;
     document.getElementById('reviewContent').textContent=text;
     openModal('modReview');
   }catch(e){
@@ -2321,7 +2585,48 @@ function renderLogs(){
   }).join('');
 }
 
-function openStuck(){openModal('modStuck')}
+function openStuck(){
+  document.getElementById('stuckDoing').value='';
+  document.getElementById('stuckAction').value='';
+  openModal('modStuck');
+}
+
+function saveStuckRecord(){
+  const doing=document.getElementById('stuckDoing').value.trim();
+  const type=document.getElementById('stuckType').value;
+  const action=document.getElementById('stuckAction').value.trim();
+  if(!doing||!action){alert('把正在做什么和准备怎么处理写下来。');return}
+  stuckRecords.unshift({id:Date.now(),doing,type,action,date:Date.now()});
+  sv('stuckRecords',stuckRecords);
+  closeModal('modStuck');renderStuckRecords();
+}
+
+function renderStuckRecords(){
+  const wrap=document.getElementById('stuckHistWrap');
+  const list=document.getElementById('stuckHistList');
+  if(!stuckRecords.length){wrap.style.display='none';return}
+  wrap.style.display='block';
+  list.innerHTML=stuckRecords.slice(0,15).map(r=>`
+    <div class="log-entry"><div class="log-date">${fmtDate(r.date)} · ${esc(r.type)}</div>
+    <div class="log-title">${esc(r.doing)}</div><div class="log-obs">处理：${esc(r.action)}</div></div>`).join('');
+}
+
+function routeAfterObserve(route){
+  const chain=getActiveChain();closeModal('modRouteObserve');if(!chain){goPage('Observe');return}
+  if(route==='continue'){
+    const p=projects.find(x=>x.id===chain.projectId);
+    const s=p&&p.subtasks.find(x=>!x.done);
+    if(s){startSubtaskToday(p.id,String(s.id));return}
+    touchChain(chain,'Observe');goPage('Observe');return;
+  }
+  touchChain(chain,route);
+  if(route==='Project'){
+    const p=projects.find(x=>x.id===chain.projectId);if(p)showPrompt('根据刚才的观察，项目哪里需要调整？','',(note)=>{if(note){p.adjustmentNote=note;sv('projects',projects);renderProjects()}},'调整项目');
+  }
+  if(route==='Choose')pendingDecisionContext={chainId:chain.id,returnPage:'Project'};
+  if(route==='Frame'&&chain.frameId){requestRevise(chain.frameId);return}
+  goPage(route);window.scrollTo(0,0);
+}
 
 /* ============ quick spark capture ============ */
 function openSpark(){
@@ -2371,6 +2676,9 @@ async function genReviewAI(){
   const reviseText=frames.filter(f=>f.history&&f.history.length).map(f=>
     `- 「${f.topic}」修订原因：${f.history.map(h=>h.reason).join('；')}`
   ).join('\n');
+  const stuckText=stuckRecords.slice(0,20).map(r=>
+    `- ${r.doing}｜卡点：${r.type}｜处理：${r.action}`
+  ).join('\n');
 
   try{
     const text=await callClaude(key,`这是我最近的行动记录，帮我复盘。只说数据里真实能看到的规律，不要贴心理学标签、不要诊断、不要过度解读，就像看一份朴素的数据报表：
@@ -2384,11 +2692,15 @@ ${decisionsText||'（无）'}
 【框架修订记录】
 ${reviseText||'（无）'}
 
+【卡住记录】
+${stuckText||'（无）'}
+
 请给出：
 1. 观察到的1-3个具体规律（必须直接引用上面的具体条目作为依据，不要泛泛而谈）
 2. 如果有明显和之前不一样的变化，指出来
 3. 不用给建议，只需要如实反映数据本身
 用简体中文，不用markdown符号，控制在250字以内。`,600);
+    lastReviewText=text;
     document.getElementById('reviewContent').textContent=text;
     openModal('modReview');
   }catch(e){
@@ -2406,6 +2718,22 @@ function saveReview(){
   sv('reviews',reviews);
   closeModal('modReview');
   renderReviewHist();
+}
+
+async function genNextExperimentAI(){
+  const review=lastReviewText||document.getElementById('reviewContent').textContent.trim();
+  if(!review){alert('先生成一次复盘。');return}
+  const key=getApiKey();if(!key){openSettings();return}
+  try{
+    const text=await callClaude(key,`基于下面这份客观复盘，设计一个低风险、一次就能执行和验证的小实验。不要诊断人格，不要试图一次解决所有问题。严格按三行输出：\n假设：...\n终点：...\n今天：...\n\n复盘：${review}`,500);
+    const get=(name)=>((text.match(new RegExp(name+'[：:]\\s*(.+)'))||[])[1]||'').trim();
+    const title=get('假设'),end=get('终点'),today=get('今天');
+    if(!title||!end||!today){alert(text);return}
+    showConfirm(`建议的小实验：\n${title}\n\n终点：${end}\n今天：${today}\n\n把它送到“始”吗？`,()=>{
+      document.getElementById('inTitle').value=title;document.getElementById('inEnd').value=end;document.getElementById('inToday').value=today;
+      closeModal('modReview');goPage('Start');window.scrollTo(0,0);
+    });
+  }catch(e){alert('生成失败：'+e.message)}
 }
 
 function renderReviewHist(){
@@ -2514,32 +2842,47 @@ function promptModalCancel(){
 }
 
 /* ============ utils ============ */
-/* ============ AI 商量: consult-before-commit for framework/threshold/project drafts ============
-   核心思路：每次AI回复都要求它在固定标记"---最新版本---"之后重新完整给出当前版本，
-   前面部分可以自由讨论/给建议。确认时只取标记之后的最新内容，不需要AI每次输出都"干净"。
+/* ============ AI 商量: discuss first, commit only on explicit request ============
+   讨论阶段主动追问、判断和提建议；用户明确要求定稿后，才输出固定标记后的完整版本。
 ============================================================================== */
 const CONSULT_MARKER='---最新版本---';
 let consultCtx=null;
 
 function buildConsultPrompt(type,ctx){
+  const shared=`你不是一次性内容生成器，而是一个有判断力的协作顾问。你的目标是通过真实对话，和用户共同确定一个合适、可执行的方案。
+
+【讨论阶段】
+1. 先理解用户真正的目标、背景、限制和判断标准。信息不足时，每轮只问1-3个最关键的问题。
+2. 主动给出你的判断和建议。发现用户的设想有遗漏、冲突、不现实或还有更好的做法，要直接但友善地指出，并解释原因；不要一味顺从。
+3. 合适时提出2-3种方向，说明区别、优缺点，并明确推荐其中一种。
+4. 用户提出意见后，先回应你如何理解、是否赞同、会带来什么影响，再决定继续追问还是推进。
+5. 在用户没有明确说“整理最终版”“生成方案”“可以定稿”之前，只讨论，不输出完整成品，也绝不使用“${CONSULT_MARKER}”。
+6. 不要机械复述，不要客套。用自然、具体的简体中文；可以充分说明重要判断，不要刻意压缩成一两句话。
+
+【定稿阶段】
+只有用户明确要求生成或定稿时，先用2-4句话总结双方达成的关键共识，然后另起一行写“${CONSULT_MARKER}”，再输出完整最终版本。定稿后如果用户继续提意见，先讨论影响；除非用户再次明确要求更新最终版，否则不要立刻重写。`;
   if(type==='frame'){
-    return `给"${ctx.topic}"这个主题写一个粗糙的学习框架草稿。可以先简短说说你的思路（1-2句话），然后另起一行写"${CONSULT_MARKER}"，之后完整给出框架内容：只列4-7个模块/章节，每个模块一句话说清楚是什么，不用展开细节，这只是会被锁定的草稿，粗糙就好，不要用markdown标题符号。
-之后如果我提修改意见，你可以简短回应/讨论，但每次回复都要重新在"${CONSULT_MARKER}"之后完整给出当前版本的框架（哪怕内容不变也要重写一遍），方便我随时确认最终版本。`;
+    return `${shared}
+
+当前任务：和用户共同设计“${ctx.topic}”的学习框架。先了解学习目的、已有基础、使用场景、时间精力和希望达到的程度，不要马上生成框架。
+最终定稿格式：4-7个模块/章节，按合理顺序排列；每个模块用一两句话说清内容、作用和边界。不要用Markdown标题符号。`;
   }
   if(type==='threshold'){
-    return `我在纠结这件事："${ctx.title}"。这是一个低风险、选错也容易改的日常小决定。
-可以先简短说说你的想法（1-2句话），然后另起一行写"${CONSULT_MARKER}"，之后严格按下面格式给出：
+    return `${shared}
+
+当前任务：用户在纠结“${ctx.title}”。和用户共同找出真正重要的最低门槛，并帮助他快速做一个低风险、可调整的日常决定。先询问必要背景，识别伪需求、理想化条件和过度比较，不要马上生成门槛。
+最终定稿必须严格使用下面格式：
 门槛1：xxx
 门槛2：xxx
 门槛3：xxx（不需要就不写这行）
 时长：5（从5/10/15/30四个数字里选一个最合适的）
-门槛是"有没有都行"的最低要求，不是"越多越好"的理想条件，要能让人5分钟内选定一个选项。
-之后如果我提修改意见，每次回复依然要在"${CONSULT_MARKER}"之后重新完整给出当前版本。`;
+门槛必须是清晰的“满足/不满足”标准，而不是越多越好的理想条件。`;
   }
   if(type==='project'){
-    return `把这个大任务拆成一串具体的、可以逐个打勾完成的小任务："${ctx.title}"
-可以先简短说说拆解思路（1-2句话），然后另起一行写"${CONSULT_MARKER}"，之后给出5-10个步骤：按顺序排列、前面是后面的基础，每一步单独一行，前面不用编号符号，要具体到"做了就知道做没做"，不要写"好好学习"这种模糊的话。
-之后如果我提修改意见，每次回复依然要在"${CONSULT_MARKER}"之后重新完整给出当前版本的全部步骤。`;
+    return `${shared}
+
+当前任务：和用户共同拆解大任务“${ctx.title}”。先弄清完成标准、当前进度、截止时间、可用资源、主要阻碍和每次可投入的时间，不要马上列步骤。要主动指出任务边界不清、顺序不合理或粒度不合适的地方。
+最终定稿格式：给出5-10个按依赖关系排列的步骤，每步单独一行，不加编号或项目符号；每一步都必须具体到做完后能客观判断，不要写“了解一下”“好好学习”之类模糊动作。`;
   }
   return '';
 }
@@ -2555,14 +2898,22 @@ function openConsult(type,ctx){
   consultCtx={type,...ctx,messages:[]};
   const titles={frame:'商 量 · 框 架',threshold:'商 量 · 门 槛',project:'商 量 · 拆 解'};
   document.getElementById('consultTitle').textContent=titles[type]||'和 AI 商 量';
-  document.getElementById('consultChat').innerHTML='<div class="consult-empty">正在生成第一版…</div>';
+  document.getElementById('consultChat').innerHTML='<div class="consult-empty">正在理解你的需求…</div>';
   document.getElementById('consultInput').value='';
   openModal('modConsult');
 
-  const fullPrompt=buildConsultPrompt(type,ctx);
+  const fullPrompt=buildConsultPrompt(type,ctx)+buildChainAiContext();
   const label=consultInitialLabel(type,ctx);
   consultCtx.messages.push({role:'user',content:fullPrompt,display:label});
   runConsultTurn();
+}
+
+function buildChainAiContext(){
+  const c=getActiveChain();if(!c)return'';
+  const f=frames.find(x=>x.id===c.frameId),p=projects.find(x=>x.id===c.projectId);
+  const ds=decisions.filter(d=>(c.decisionIds||[]).includes(d.id)).slice(0,5);
+  const ls=logs.filter(l=>(c.logIds||[]).includes(l.id)).slice(0,5);
+  return `\n\n【同一条行动链中已经掌握的信息】\n主题：${c.title}\n已有框架：${f?f.text:'（暂无）'}\n已做决定：${ds.length?ds.map(d=>d.title).join('；'):'（暂无）'}\n当前项目：${p?p.title+'；步骤：'+p.subtasks.map(s=>(s.done?'[完成]':'[未完成]')+s.text).join('；'):'（暂无）'}\n最近观察：${ls.length?ls.map(l=>(l.observations||[]).join('；')).join('｜'):'（暂无）'}\n不要重复询问这里已经明确的信息，只询问当前阶段真正缺少的内容。`;
 }
 
 function renderConsultChat(){
@@ -2588,7 +2939,7 @@ async function runConsultTurn(){
 
   try{
     const apiMessages=consultCtx.messages.map(m=>({role:m.role,content:m.content}));
-    const text=await callClaudeMessages(key,apiMessages,900);
+    const text=await callClaudeMessages(key,apiMessages,1800);
     consultCtx.messages.push({role:'assistant',content:text});
     renderConsultChat();
     status.textContent='';
@@ -2610,12 +2961,36 @@ function sendConsultMsg(){
   runConsultTurn();
 }
 
+function requestConsultDraft(){
+  if(!consultCtx)return;
+  consultCtx.messages.push({role:'user',content:'请基于我们目前已经确认的信息整理最终版。如果仍缺少会明显影响方案的关键信息，请先问我，不要勉强定稿。',display:'整理最终版'});
+  runConsultTurn();
+}
+
+function summarizeConsult(){
+  if(!consultCtx)return;
+  consultCtx.messages.push({role:'user',content:'请只总结目前已经确认的信息，按“目标、限制、完成标准、倾向方向、仍待确认”整理。不要生成最终方案，不要使用最终版本标记。',display:'总结目前共识'});
+  runConsultTurn();
+}
+
+function checkConsultDraft(){
+  if(!consultCtx)return;
+  const draft=[...consultCtx.messages].reverse().find(m=>m.role==='assistant'&&m.content.includes(CONSULT_MARKER));
+  if(!draft){alert('还没有最终版。先点“整理最终版”。');return}
+  consultCtx.messages.push({role:'user',content:'请检查最近一份最终版是否覆盖我们确认的目标和限制，是否有模糊、遗漏、顺序或粒度问题。只列出检查结果和建议修改点，不要重写最终版，也不要使用最终版本标记。',display:'检查这版'});
+  runConsultTurn();
+}
+
 function confirmConsult(){
   if(!consultCtx)return;
-  const lastAI=[...consultCtx.messages].reverse().find(m=>m.role==='assistant');
-  if(!lastAI){alert('还没有生成任何内容，先让它回复一次');return}
+  const lastAI=[...consultCtx.messages].reverse().find(m=>m.role==='assistant'&&m.content.includes(CONSULT_MARKER));
+  if(!lastAI){alert('还没有最终版。先继续商量，满意后点“整理最终版”。');return}
   const idx=lastAI.content.indexOf(CONSULT_MARKER);
-  const finalText=idx>=0?lastAI.content.slice(idx+CONSULT_MARKER.length).trim():lastAI.content.trim();
+  if(idx<0){
+    alert('现在还在商量阶段。先继续回答问题，满意后点“整理最终版”。');
+    return;
+  }
+  const finalText=lastAI.content.slice(idx+CONSULT_MARKER.length).trim();
 
   if(consultCtx.type==='frame'){
     document.getElementById('frText').value=finalText;
@@ -2643,7 +3018,59 @@ function fmtDate(ts){
 }
 
 /* ============ init ============ */
+function setupStableAppViewport(){
+  const root=document.documentElement;
+  const profileFn=window.__AppViewportProfile||(()=>'default');
+  const key=window.__AppViewportKey||('shi.viewport.v1.'+profileFn());
+  let lastFullHeight=window.__AppInitialVH||0;
+  let saveTimer=null;
+
+  function currentHeight(){
+    const vv=window.visualViewport;
+    const vvH=vv?vv.height:0;
+    const winH=window.innerHeight||0;
+    const sw=(window.screen&&window.screen.width)||0;
+    const sh=(window.screen&&window.screen.height)||0;
+    const portrait=(window.innerHeight||0)>=(window.innerWidth||0);
+    const screenH=portrait?Math.max(sw,sh):Math.min(sw,sh);
+    let h=Math.max(vvH||0,winH||0,screenH||0);
+    if(!h||h<500)h=winH||vvH||lastFullHeight||0;
+    return Math.ceil(h||0)+2;
+  }
+  function persist(h){
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(()=>{
+      try{localStorage.setItem(key,JSON.stringify({h:h,t:Date.now(),p:profileFn()}));}catch(e){}
+    },120);
+  }
+  function applyHeight(force){
+    const h=currentHeight();
+    if(!h)return;
+    if(force)lastFullHeight=h;
+    else if(lastFullHeight&&h<=lastFullHeight+2)return;
+    else lastFullHeight=Math.max(lastFullHeight||0,h);
+    root.style.setProperty('--app-height',Math.ceil(lastFullHeight)+'px');
+    persist(lastFullHeight);
+  }
+  function settle(){
+    applyHeight(true);
+    requestAnimationFrame(()=>applyHeight(true));
+    setTimeout(()=>applyHeight(true),80);
+    setTimeout(()=>applyHeight(true),260);
+    setTimeout(()=>applyHeight(true),700);
+  }
+  settle();
+  window.addEventListener('load',settle,{passive:true});
+  window.addEventListener('pageshow',settle,{passive:true});
+  window.addEventListener('resize',()=>applyHeight(false),{passive:true});
+  window.addEventListener('orientationchange',()=>setTimeout(settle,220),{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)settle();},{passive:true});
+  if(window.visualViewport)window.visualViewport.addEventListener('resize',()=>applyHeight(false),{passive:true});
+}
+
 function init(){
+  setupStableAppViewport();
+  migrateActionChains();
   applyPageTheme('Start');
   applyShichenTheme();
   setInterval(applyShichenTheme,60*1000); // 每分钟检查一次是否跨入新时辰
@@ -2657,9 +3084,11 @@ function init(){
   spawnParticles('fxFireflies','firefly',8,5,9,7,true);
   renderDurGrid();
   renderReviewDurGrid();
+  renderFrameLockDurGrid();
   renderTbDurGrid();
   refreshFrameLinkOptions();
   renderTasks();
+  renderStuckRecords();
   requestAnimationFrame(()=>{
     const b=document.getElementById('boot');
     if(b){b.classList.add('hide');setTimeout(()=>b.remove(),600)}
