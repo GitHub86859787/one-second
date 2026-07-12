@@ -1327,9 +1327,14 @@ body, body *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline):no
     <div class="modal-title">设 置</div>
     <div class="card-hint" style="margin-bottom:14px">key只存在你这台手机的本地存储里，不会写进这个文件、也不会上传到任何地方。分享这个文件给别人或别的AI之前，先在这里"清除"一下。</div>
     <div class="fld">
-      <label class="fld-lbl">Anthropic API Key</label>
-      <input id="apiKeyInput" type="password" placeholder="sk-ant-...">
-      <div class="fld-note">在 console.anthropic.com 生成。建议顺手给这个key设一个消费上限。</div>
+      <label class="fld-lbl">豆包 API Key</label>
+      <input id="apiKeyInput" type="password" placeholder="在火山方舟「API Key管理」里创建">
+      <div class="fld-note">去 console.volcengine.com 搜"火山方舟"，左侧找"API Key管理"创建。</div>
+    </div>
+    <div class="fld">
+      <label class="fld-lbl">接入点 ID（Endpoint）</label>
+      <input id="doubaoEndpointInput" type="text" placeholder="ep-2024xxxxxx-xxxxx">
+      <div class="fld-note">火山方舟左侧"在线推理"→"接入点"里创建一个（选豆包模型），把 ep- 开头那串ID复制过来，这个不是密码，两个都要填。</div>
     </div>
     <button class="btn btn-strong" onclick="saveApiKey()">保 存</button>
     <button class="btn" style="margin-top:10px" onclick="clearApiKey()">清 除 已 保 存 的 key</button>
@@ -1711,19 +1716,26 @@ let frDraftTopic='';
 
 /* ============ settings: API key lives only in this device's localStorage ============ */
 function getApiKey(){return localStorage.getItem('shi.apiKey')||''}
+function getDoubaoEndpoint(){return localStorage.getItem('shi.doubaoEndpoint')||''}
 function openSettings(){
   document.getElementById('apiKeyInput').value=getApiKey();
+  document.getElementById('doubaoEndpointInput').value=getDoubaoEndpoint();
   openModal('modSettings');
 }
 function saveApiKey(){
   const k=document.getElementById('apiKeyInput').value.trim();
+  const ep=document.getElementById('doubaoEndpointInput').value.trim();
   if(!k){alert('先粘贴你的key');return}
+  if(!ep){alert('接入点ID也要填，不然不知道调哪个模型');return}
   localStorage.setItem('shi.apiKey',k);
+  localStorage.setItem('shi.doubaoEndpoint',ep);
   closeModal('modSettings');
 }
 function clearApiKey(){
   localStorage.removeItem('shi.apiKey');
+  localStorage.removeItem('shi.doubaoEndpoint');
   document.getElementById('apiKeyInput').value='';
+  document.getElementById('doubaoEndpointInput').value='';
   alert('已清除。现在这个文件里不含任何key，可以放心分享。');
 }
 
@@ -1781,16 +1793,18 @@ async function callClaude(key,userText,maxTokens){
 }
 
 async function callClaudeMessages(key,messages,maxTokens){
-  const res=await fetch('https://api.anthropic.com/v1/messages',{
+  // 豆包(火山方舟) OpenAI兼容接口
+  // 文档: https://www.volcengine.com/docs/82379/1298454
+  const endpoint=getDoubaoEndpoint();
+  if(!endpoint){throw new Error('还没填接入点ID(ep-开头那串)，去设置里填一下')}
+  const res=await fetch('https://ark.cn-beijing.volces.com/api/v3/chat/completions',{
     method:'POST',
     headers:{
       'Content-Type':'application/json',
-      'x-api-key':key,
-      'anthropic-version':'2023-06-01',
-      'anthropic-dangerous-direct-browser-access':'true'
+      'Authorization':'Bearer '+key
     },
     body:JSON.stringify({
-      model:'claude-sonnet-4-6',
+      model:endpoint,
       max_tokens:maxTokens||600,
       messages:messages
     })
@@ -1800,7 +1814,9 @@ async function callClaudeMessages(key,messages,maxTokens){
     throw new Error(res.status+' '+errText.slice(0,200));
   }
   const data=await res.json();
-  return (data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('\n').trim();
+  const text=data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content;
+  if(!text)throw new Error('没有返回内容，检查一下接入点ID是不是对的');
+  return text.trim();
 }
 
 /* ============ AI framework draft — now via consult modal ============ */
