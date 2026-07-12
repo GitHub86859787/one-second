@@ -1332,9 +1332,9 @@ body, body *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline):no
       <div class="fld-note">去 console.volcengine.com 搜"火山方舟"，左侧找"API Key管理"创建。</div>
     </div>
     <div class="fld">
-      <label class="fld-lbl">接入点 ID（Endpoint）</label>
-      <input id="doubaoEndpointInput" type="text" placeholder="ep-2024xxxxxx-xxxxx">
-      <div class="fld-note">火山方舟左侧"在线推理"→"接入点"里创建一个（选豆包模型），把 ep- 开头那串ID复制过来，这个不是密码，两个都要填。</div>
+      <label class="fld-lbl">模型 ID</label>
+      <input id="doubaoEndpointInput" type="text" placeholder="doubao-seed-1-6-flash-250828">
+      <div class="fld-note">不用创建接入点，模型详情页"Model ID"那一行复制过来就行，比如 doubao-seed-1-6-flash-250828。</div>
     </div>
     <button class="btn btn-strong" onclick="saveApiKey()">保 存</button>
     <button class="btn" style="margin-top:10px" onclick="clearApiKey()">清 除 已 保 存 的 key</button>
@@ -1716,24 +1716,24 @@ let frDraftTopic='';
 
 /* ============ settings: API key lives only in this device's localStorage ============ */
 function getApiKey(){return localStorage.getItem('shi.apiKey')||''}
-function getDoubaoEndpoint(){return localStorage.getItem('shi.doubaoEndpoint')||''}
+function getDoubaoModel(){return localStorage.getItem('shi.doubaoModel')||''}
 function openSettings(){
   document.getElementById('apiKeyInput').value=getApiKey();
-  document.getElementById('doubaoEndpointInput').value=getDoubaoEndpoint();
+  document.getElementById('doubaoEndpointInput').value=getDoubaoModel()||'doubao-seed-1-6-flash-250828';
   openModal('modSettings');
 }
 function saveApiKey(){
   const k=document.getElementById('apiKeyInput').value.trim();
-  const ep=document.getElementById('doubaoEndpointInput').value.trim();
+  const m=document.getElementById('doubaoEndpointInput').value.trim();
   if(!k){alert('先粘贴你的key');return}
-  if(!ep){alert('接入点ID也要填，不然不知道调哪个模型');return}
+  if(!m){alert('模型ID也要填，不然不知道调哪个模型');return}
   localStorage.setItem('shi.apiKey',k);
-  localStorage.setItem('shi.doubaoEndpoint',ep);
+  localStorage.setItem('shi.doubaoModel',m);
   closeModal('modSettings');
 }
 function clearApiKey(){
   localStorage.removeItem('shi.apiKey');
-  localStorage.removeItem('shi.doubaoEndpoint');
+  localStorage.removeItem('shi.doubaoModel');
   document.getElementById('apiKeyInput').value='';
   document.getElementById('doubaoEndpointInput').value='';
   alert('已清除。现在这个文件里不含任何key，可以放心分享。');
@@ -1793,10 +1793,10 @@ async function callClaude(key,userText,maxTokens){
 }
 
 async function callClaudeMessages(key,messages,maxTokens){
-  // 豆包(火山方舟) OpenAI兼容接口
-  // 文档: https://www.volcengine.com/docs/82379/1298454
-  const endpoint=getDoubaoEndpoint();
-  if(!endpoint){throw new Error('还没填接入点ID(ep-开头那串)，去设置里填一下')}
+  // 豆包(火山方舟) Chat Completions接口，预置推理服务可直接用模型ID调用，不用创建接入点
+  // 文档: https://www.volcengine.com/docs/82379/1494384
+  const model=getDoubaoModel();
+  if(!model){throw new Error('还没填模型ID，去设置里填一下')}
   const res=await fetch('https://ark.cn-beijing.volces.com/api/v3/chat/completions',{
     method:'POST',
     headers:{
@@ -1804,7 +1804,7 @@ async function callClaudeMessages(key,messages,maxTokens){
       'Authorization':'Bearer '+key
     },
     body:JSON.stringify({
-      model:endpoint,
+      model:model,
       max_tokens:maxTokens||600,
       messages:messages
     })
@@ -1815,7 +1815,7 @@ async function callClaudeMessages(key,messages,maxTokens){
   }
   const data=await res.json();
   const text=data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content;
-  if(!text)throw new Error('没有返回内容，检查一下接入点ID是不是对的');
+  if(!text)throw new Error('没有返回内容，检查一下模型ID是不是对的、模型是否已开通');
   return text.trim();
 }
 
