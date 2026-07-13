@@ -31,7 +31,7 @@
   }catch(e){}
 })();
 </script>
-<title>始</title>
+<title>始 · AI执行系统 V5（完整行动链）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=ZCOOL+KuaiLe&family=Schoolbell&display=swap" rel="stylesheet">
 <style>
@@ -1059,6 +1059,54 @@ body.mobile-storybook-v2 .task,body.mobile-storybook-v2 .card,body.mobile-storyb
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01ms!important}}
 </style>
 
+
+<style id="ai-execution-v3-style">
+.read-page-btn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 22px);left:18px;min-width:66px;height:32px;padding:0 9px;border-radius:100px;border:1px solid rgba(255,255,255,.22);background:rgba(15,20,42,.34);color:rgba(255,255,255,.88);font-family:inherit;font-size:11px;cursor:pointer;z-index:21;backdrop-filter:blur(12px);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.read-page-btn.speaking{box-shadow:0 0 22px rgba(174,232,255,.62);color:#fff}
+.plan-read-btn{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 14px);height:32px;padding:0 10px;border-radius:100px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.12);color:#fff;font-size:11px;cursor:pointer;backdrop-filter:blur(14px)}
+.plan-day-read{cursor:pointer}
+.modal-read-btn{position:absolute;top:20px;left:20px;height:27px;padding:0 9px;border-radius:100px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.09);color:rgba(255,255,255,.86);font-family:inherit;font-size:10px;cursor:pointer;z-index:3}
+.profile-memory-note{margin:-5px 0 14px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:11px;line-height:1.65;color:rgba(255,255,255,.62)}
+@media(max-width:360px){.read-page-btn{min-width:52px;padding:0 6px;font-size:10px;left:10px}.settings-btn{right:12px!important}}
+</style>
+
+
+<style id="calendar-plan-v4-style">
+.plan-detail-warning{
+  background:linear-gradient(135deg,rgba(255,217,128,.18),rgba(255,143,177,.12))!important;
+  border-color:rgba(255,225,160,.38)!important;
+}
+.plan-detail-warning b{color:#ffe4a8!important}
+.plan-detail-warning p{margin-top:5px;font-size:10px;line-height:1.65;color:rgba(255,255,255,.68)}
+.plan-footer-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.plan-footer-actions .plan-start-btn{flex:1;min-width:130px}
+</style>
+
+
+<style id="complete-chain-v5-style">
+.today-board{margin-bottom:14px}.today-board .card{margin-bottom:0}
+.today-kicker{font-size:11px;letter-spacing:.08em;color:var(--sc-accent);margin-bottom:7px}
+.today-project{font-size:17px;font-weight:700;line-height:1.45}
+.today-day{font-size:12px;color:rgba(var(--ink-rgb),.52);margin-top:4px}
+.today-current{margin-top:13px;padding:13px 14px;border-radius:15px;background:rgba(var(--sc-accent-rgb),.11);border:1px solid rgba(var(--sc-accent-rgb),.18)}
+.today-time{font-family:'Fredoka',sans-serif;font-size:12px;color:var(--sc-accent);margin-bottom:4px}
+.today-action{font-size:15px;line-height:1.55}.today-detail{font-size:12px;line-height:1.6;color:rgba(var(--ink-rgb),.54);margin-top:3px}
+.today-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.today-actions button{flex:1;min-width:108px}
+.mini-progress{margin-top:10px}.mini-progress-head{display:flex;justify-content:space-between;font-size:11px;color:rgba(var(--ink-rgb),.55)}
+.plan-repair-row{display:flex;gap:6px;overflow-x:auto;padding:7px 0 2px;scrollbar-width:none}.plan-repair-row::-webkit-scrollbar{display:none}
+.plan-repair-chip{flex-shrink:0;padding:5px 8px;border-radius:100px;background:#f2eee8;border:1px solid #ddd4c8;font-size:9px;color:#5b6470;cursor:pointer}
+.plan-version-note{font-size:9px;color:#999;margin-top:5px}
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.diff-pane{padding:11px;border-radius:12px;background:rgba(255,255,255,.48);border:1px solid rgba(var(--ink-rgb),.08);min-height:140px}
+.diff-pane h4{font-size:12px;color:var(--sc-accent);margin-bottom:7px}.diff-body{white-space:pre-wrap;font-size:11px;line-height:1.65;max-height:31vh;overflow:auto}
+.diff-summary{padding:10px 12px;border-radius:12px;background:rgba(var(--sc-accent-rgb),.1);font-size:11px;line-height:1.65;margin-bottom:12px}
+.repair-options{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0 14px}
+.repair-option{padding:10px 8px;border-radius:12px;background:rgba(255,255,255,.42);border:1px solid rgba(var(--ink-rgb),.08);font-size:12px;text-align:center;cursor:pointer}
+.repair-option.on{background:rgba(var(--sc-accent-rgb),.14);border-color:rgba(var(--sc-accent-rgb),.38);color:var(--sc-accent)}
+.log-adjust{margin-top:8px;font-size:11px;color:var(--sc-accent);cursor:pointer}.project-status{font-size:10px;color:var(--sc-accent);margin-bottom:4px}
+@media(max-width:360px){.diff-grid{grid-template-columns:1fr}.today-actions button{min-width:92px}}
+</style>
+
 </head>
 <body>
 
@@ -1090,6 +1138,7 @@ body.mobile-storybook-v2 .task,body.mobile-storybook-v2 .card,body.mobile-storyb
 
 <div class="app">
   <div class="hdr">
+    <button class="read-page-btn" id="readPageBtn" type="button" onclick="speakCurrentPage()" aria-label="朗读当前页面">🔊 1.5×</button>
     <div class="settings-btn" onclick="openSettings()">⚙</div>
     <div class="hdr-c" id="hdrTitle">始</div>
     <div class="hdr-sub" id="hdrSub">begin, not perfect</div>
@@ -1100,6 +1149,7 @@ body.mobile-storybook-v2 .task,body.mobile-storybook-v2 .card,body.mobile-storyb
     <!-- ========== 始 : hypothesis cards ========== -->
     <div class="pg on" id="pgStart">
       <div class="overview-bar" id="overviewBar"></div>
+      <div class="today-board" id="todayDashboard"></div>
       <div class="card" id="nextStepGuide" style="padding:14px 16px;margin-bottom:14px"></div>
 
       <div class="card">
@@ -1277,7 +1327,7 @@ body.mobile-storybook-v2 .task,body.mobile-storybook-v2 .card,body.mobile-storyb
             <div class="lock-txt" id="lockTxt"></div>
             <div class="lock-sub">时间到了。用你现在手上已知的最好选项，直接开始，不再比较。</div>
           </div>
-          <button class="btn btn-strong" onclick="turnDecisionIntoTask()">好，把它变成一个任务</button>
+          <button class="btn btn-strong" onclick="advanceAfterDecision()">采用这个选择，进入下一步</button>
           <button class="btn" style="margin-top:10px" onclick="resetDecision()">先不用</button>
         </div>
       </div>
@@ -1289,15 +1339,15 @@ body.mobile-storybook-v2 .task,body.mobile-storybook-v2 .card,body.mobile-storyb
     <!-- ========== 任 : big task auto-decompose ========== -->
     <div class="pg" id="pgProject">
       <div class="card">
-        <div class="card-hint">写一个大任务，AI帮你拆成一串小任务，自动给进度条。做的过程中随时把困扰写上去，之后可以让AI针对这个任务单独复盘。</div>
+        <div class="card-hint">写一个大目标，先和 AI 把期限、作息和完成标准商量清楚。定稿后生成的不是普通待办，而是一张按阶段、按日期、按每天具体时间块展开的完整计划表。</div>
 
         <div class="fld">
           <label class="fld-lbl">这个大任务是什么</label>
-          <input id="prTitle" placeholder="例如：把心理学教材第一章学明白">
+          <input id="prTitle" placeholder="例如：16天内完成心理咨询教材复习并参加考试">
         </div>
 
         <div class="ai-row" style="margin-bottom:6px">
-          <button class="btn-ai" id="btnPrAI" onclick="genProjectAI()">✦ 和 AI 商量怎么拆</button>
+          <button class="btn-ai" id="btnPrAI" onclick="genProjectAI()">✦ 和 AI 商量并生成完整日程</button>
           <span class="ai-status" id="prAiStatus"></span>
         </div>
       </div>
@@ -1416,6 +1466,7 @@ body.mobile-storybook-v2 .task,body.mobile-storybook-v2 .card,body.mobile-storyb
     <div id="reviewContent" style="font-size:13px;line-height:1.9;color:var(--ink);white-space:pre-wrap;margin-bottom:16px"></div>
     <button class="btn btn-strong" onclick="saveReview()">保 存 这 次 复 盘</button>
     <button class="btn" style="margin-top:10px" onclick="genNextExperimentAI()">基于观察，设计一个小实验</button>
+    <button class="btn" style="margin-top:10px" onclick="adjustPlanFromReview()">把复盘反馈应用到后续计划</button>
   </div>
 </div>
 
@@ -1485,7 +1536,10 @@ body.mobile-storybook-v2 .task,body.mobile-storybook-v2 .card,body.mobile-storyb
 
     <div class="sec-title" style="margin-top:0"><span class="dot"></span>长期个人档案</div>
     <div class="card-hint" style="margin-bottom:14px">这些资料保存在当前设备，并会随每次 AI 请求发送给豆包，用于量身定制。只写你愿意提供的内容；当前任务里的明确要求永远优先。</div>
-    <div class="fld"><label class="fld-lbl">作息、可用时间与精力规律</label><textarea id="profileSchedule" rows="3" placeholder="例如：11点起床；下午状态最好；连续专注约45分钟"></textarea></div>
+    <div class="profile-memory-note">这里相当于当前设备上的“固定记忆”。保存后，每次商量框架、生成完整计划、AI 拆小、检查行动和复盘时，都会自动带上这些信息。</div>
+    <div class="fld"><label class="fld-lbl">计划需要多细</label><select id="profileDetail"><option value="精细到休息、吃饭和缓冲时间">精细到休息、吃饭和缓冲时间</option><option value="中等细致，列出主要时间块">中等细致，列出主要时间块</option><option value="简洁，只保留关键节点">简洁，只保留关键节点</option></select></div>
+    <div class="fld"><label class="fld-lbl">常用专注与休息节奏</label><input id="profileRhythm" placeholder="例如：专注45分钟，休息10分钟；午饭后需要休息1小时"></div>
+    <div class="fld"><label class="fld-lbl">作息、可用时间与精力规律</label><textarea id="profileSchedule" rows="3" placeholder="例如：11点起床；下午状态最好；晚上可学到21:30"></textarea></div>
     <div class="fld"><label class="fld-lbl">学习习惯与有效方法</label><textarea id="profileLearning" rows="3" placeholder="例如：需要非常细的计划；适合刷题→错题→口述；需要明确休息时间"></textarea></div>
     <div class="fld"><label class="fld-lbl">常见卡点与需要避免的方式</label><textarea id="profileObstacles" rows="3" placeholder="例如：任务太笼统就难开始；容易深挖；不适合长时间看视频"></textarea></div>
     <div class="fld"><label class="fld-lbl">个人背景、命盘或其他参考（可选）</label><textarea id="profileOther" rows="4" placeholder="可填写考试背景、身体限制、命盘等。AI只将其作为参考，不替代事实和实际反馈。"></textarea></div>
@@ -1611,9 +1665,45 @@ body.mobile-storybook-v2 .task,body.mobile-storybook-v2 .card,body.mobile-storyb
     <div class="card-hint" style="margin-bottom:12px">不要重新做一整套计划，只调整真正出问题的那一层。</div>
     <button class="btn btn-strong" onclick="routeAfterObserve('continue')">有效，继续项目下一步</button>
     <button class="btn" style="margin-top:8px" onclick="routeAfterObserve('Start')">行动太大/标准不清 → 始</button>
-    <button class="btn" style="margin-top:8px" onclick="routeAfterObserve('Project')">步骤或顺序不对 → 任</button>
+    <button class="btn" style="margin-top:8px" onclick="routeAfterObserve('Project')">把这次反馈应用到后续计划 → 任</button>
     <button class="btn" style="margin-top:8px" onclick="routeAfterObserve('Choose')">方向出现分叉 → 择</button>
     <button class="btn" style="margin-top:8px" onclick="routeAfterObserve('Frame')">整体范围不对 → 框</button>
+  </div>
+</div>
+
+
+<div class="modal" id="modPlanRepair">
+  <div class="modal-bg" onclick="closeModal('modPlanRepair')"></div>
+  <div class="modal-box">
+    <div class="modal-close" onclick="closeModal('modPlanRepair')">✕</div>
+    <div class="modal-title">修 复 这 份 计 划</div>
+    <div class="card-hint" id="repairTargetText" style="margin-bottom:10px"></div>
+    <div class="repair-options" id="repairOptions">
+      <div class="repair-option" data-v="我起晚了" onclick="pickRepairType(this)">我起晚了</div>
+      <div class="repair-option" data-v="今天可用时间减少" onclick="pickRepairType(this)">时间减少</div>
+      <div class="repair-option" data-v="任务比预计困难" onclick="pickRepairType(this)">任务更难</div>
+      <div class="repair-option" data-v="今天无法完成" onclick="pickRepairType(this)">今天做不完</div>
+    </div>
+    <div class="fld"><label class="fld-lbl">今天实际还能用到几点 / 有多少时间</label><input id="repairAvailable" placeholder="例如：现在15:20，今晚最多做到21:30"></div>
+    <div class="fld"><label class="fld-lbl">补充说明</label><textarea id="repairDetail" rows="3" placeholder="例如：上午临时开会；前一部分比预计多花了1小时"></textarea></div>
+    <button class="btn btn-strong" id="btnRepairAI" onclick="runPlanRepairAI()">✦ AI 生成调整方案</button>
+    <button class="btn" style="margin-top:8px" onclick="closeModal('modPlanRepair')">先不调整</button>
+  </div>
+</div>
+
+<div class="modal" id="modPlanDiff">
+  <div class="modal-bg" onclick="closeModal('modPlanDiff')"></div>
+  <div class="modal-box">
+    <div class="modal-close" onclick="closeModal('modPlanDiff')">✕</div>
+    <div class="modal-title">修 改 前 后 对 比</div>
+    <div class="diff-summary" id="planDiffSummary"></div>
+    <div class="diff-grid">
+      <div class="diff-pane"><h4>修改前</h4><div class="diff-body" id="planDiffBefore"></div></div>
+      <div class="diff-pane"><h4>AI 建议</h4><div class="diff-body" id="planDiffAfter"></div></div>
+    </div>
+    <button class="btn btn-strong" onclick="acceptPlanChange('all')">采 纳 全 部 调 整</button>
+    <button class="btn" id="acceptTodayOnlyBtn" style="margin-top:8px" onclick="acceptPlanChange('day')">只 调 整 这 一 天</button>
+    <button class="btn" style="margin-top:8px" onclick="rejectPlanChange()">保 留 原 计 划</button>
   </div>
 </div>
 
@@ -1743,11 +1833,14 @@ let sparks=ld('sparks',[]);
 let stuckRecords=ld('stuckRecords',[]);
 let actionChains=ld('actionChains',[]);
 let activeChainId=ld('activeChainId',null);
-let userProfile=ld('userProfile',{schedule:'',learning:'',obstacles:'',other:''});
+let userProfile=ld('userProfile',{detail:'精细到休息、吃饭和缓冲时间',rhythm:'',schedule:'',learning:'',obstacles:'',other:''});
 let pendingCompleteId=null;
 let pendingProjectLink=null;
 let pendingDecisionContext=null;
 let lastReviewText='';
+let pendingPlanChange=null;
+let activeRepairContext=null;
+let selectedRepairType='';
 
 const CHAIN_STAGES=['Frame','Choose','Project','Start','Observe'];
 const CHAIN_LABEL={Frame:'框',Choose:'择',Project:'任',Start:'始',Observe:'观'};
@@ -1788,11 +1881,50 @@ function renderChainStrip(){
   const next=chainNextText(c);
   el.innerHTML=`<div class="chain-top"><select class="chain-name" style="max-width:74%;background:none;border:none;outline:none" onchange="selectChain(this.value)">${actionChains.map(x=>`<option value="${x.id}" ${String(x.id)===String(c.id)?'selected':''}>${esc(x.title)}</option>`).join('')}</select><div class="chain-new" onclick="openNewChain()">＋新链</div></div><div class="chain-path">${CHAIN_STAGES.map(s=>`<div class="chain-stage ${completed[s]?'done':''} ${c.phase===s?'now':''}" onclick="chainGo('${s}')">${CHAIN_LABEL[s]}</div>`).join('')}</div><div class="chain-next">${esc(next)} · <span onclick="invokeDecision()" style="color:var(--sc-accent);cursor:pointer">遇到分叉，调用“择”</span></div>`;
 }
+
+function projectProgress(p){
+  const days=(p&&p.subtasks)||[],children=days.flatMap(s=>s.children||[]);
+  if(children.length){const done=children.filter(ch=>ch.done).length;return {done,total:children.length,pct:Math.round(done/children.length*100),doneDays:days.filter(s=>s.done).length,totalDays:days.length}}
+  const done=days.filter(s=>s.done).length;return {done,total:days.length,pct:days.length?Math.round(done/days.length*100):0,doneDays:done,totalDays:days.length};
+}
+function parseDayDateLabel(label){
+  const s=String(label||''),now=new Date(),year=now.getFullYear();let m=s.match(/(20\d{2})[-\/年](\d{1,2})[-\/月](\d{1,2})/);
+  if(m)return new Date(Number(m[1]),Number(m[2])-1,Number(m[3]));
+  m=s.match(/(\d{1,2})月(\d{1,2})日/);if(m)return new Date(year,Number(m[1])-1,Number(m[2]));
+  m=s.match(/(?:^|\s)(\d{1,2})\/(\d{1,2})(?:\s|$|·)/);if(m)return new Date(year,Number(m[1])-1,Number(m[2]));return null;
+}
+function isSameLocalDay(a,b){return a&&b&&a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate()}
+function timeRangeMinutes(s){const m=String(s||'').match(/(\d{1,2})\s*[:：]\s*(\d{2})\s*[-—~至到]\s*(\d{1,2})\s*[:：]\s*(\d{2})/);return m?{start:Number(m[1])*60+Number(m[2]),end:Number(m[3])*60+Number(m[4])}:null}
+function getTodayProjectContext(){
+  const chain=getActiveChain();let p=chain&&projects.find(x=>String(x.id)===String(chain.projectId));
+  if(!p)p=projects.find(x=>x.subtasks&&x.subtasks.some(s=>!s.done))||projects[0];if(!p)return null;
+  const now=new Date();let day=p.subtasks.find(s=>isSameLocalDay(parseDayDateLabel(s.day),now));if(!day)day=p.subtasks.find(s=>!s.done)||p.subtasks[0];if(!day)return {p};
+  const minute=now.getHours()*60+now.getMinutes(),undone=(day.children||[]).filter(ch=>!ch.done);
+  let child=undone.find(ch=>{const r=timeRangeMinutes(ch.time);return r&&minute>=r.start&&minute<r.end});
+  if(!child)child=undone.find(ch=>{const r=timeRangeMinutes(ch.time);return r&&r.start>=minute});
+  if(!child)child=undone[0]||(day.children||[])[0];return {p,day,child};
+}
+function projectStatusText(p){const pr=projectProgress(p);if(pr.total&&pr.done===pr.total)return'已完成';if(p.needsAdjustment)return'需要调整';if(pr.done>0)return'执行中';return'准备开始'}
+function renderTodayDashboard(){
+  const el=document.getElementById('todayDashboard');if(!el)return;const ctx=getTodayProjectContext();
+  if(!ctx||!ctx.p){el.innerHTML=`<div class="card"><div class="today-kicker">今日执行</div><div class="today-project">还没有完整计划</div><div class="today-day">先从“框”整理目标，或直接去“任”和 AI 商量一份逐日时间表。</div><div class="today-actions"><button class="btn-ai" onclick="goPage('Frame')">从框开始</button><button class="btn-ai" onclick="goPage('Project')">直接生成计划</button></div></div>`;return}
+  const {p,day,child}=ctx,pr=projectProgress(p),cs=(day&&day.children)||[],dd=cs.filter(x=>x.done).length,dp=cs.length?Math.round(dd/cs.length*100):(day&&day.done?100:0);
+  el.innerHTML=`<div class="card"><div class="today-kicker">今日执行 · ${esc(projectStatusText(p))}</div><div class="today-project">${esc(p.title)}</div><div class="today-day">${day?esc(day.day+' · '+day.text):'没有找到下一天'} · 项目总进度 ${pr.pct}%</div>${child?`<div class="today-current"><div class="today-time">${esc(child.time||'当前一步')}</div><div class="today-action">${esc(child.text)}</div>${child.detail?`<div class="today-detail">${esc(child.detail)}</div>`:''}</div>`:`<div class="today-current"><div class="today-action">${day&&day.done?'今天已经完成':'这一天暂时没有可执行时间块'}</div></div>`}<div class="mini-progress"><div class="mini-progress-head"><span>今天 ${dd}/${cs.length||1}</span><span>${dp}%</span></div><div class="fr-progress-bar"><div class="fr-progress-fill" style="width:${dp}%"></div></div></div><div class="today-actions">${child?`<button class="btn btn-strong" onclick="startPlanChild(${p.id},'${day.id}','${child.id}')">开始当前一步</button>`:''}<button class="btn" onclick="openProjectPlan(${p.id})">完整计划</button>${day?`<button class="btn" onclick="openPlanRepair(${p.id},'${day.id}','')">计划有变化</button>`:''}</div></div>`;
+}
+function clonePlanState(p){const c=JSON.parse(JSON.stringify(p));delete c.versions;return c}
+function snapshotProject(p,reason){if(!p)return;p.versions=Array.isArray(p.versions)?p.versions:[];p.versions.unshift({id:Date.now()+Math.random(),date:Date.now(),reason:reason||'修改计划',state:clonePlanState(p)});p.versions=p.versions.slice(0,12)}
+function undoLastPlanChange(projectId){
+  const p=projects.find(x=>String(x.id)===String(projectId));if(!p||!p.versions||!p.versions.length){alert('没有可以撤销的计划版本。');return}
+  const v=p.versions.shift(),keep=p.versions,restored=JSON.parse(JSON.stringify(v.state));restored.versions=keep;
+  const idx=projects.findIndex(x=>String(x.id)===String(projectId));projects[idx]=restored;sv('projects',projects);renderProjects();renderTodayDashboard();if(activeProjectPlanId===restored.id)renderProjectPlan();alert('已撤销：'+(v.reason||'上一次修改'));
+}
+
 function chainNextText(c){
   if(c.phase==='Frame'&&!c.frameId)return'当前：确定地图与边界';
   if(!c.projectId)return'下一步：把确定的方向变成项目路径';
-  const p=projects.find(x=>x.id===c.projectId),s=p&&p.subtasks.find(x=>!x.done);
-  if(s)return'当前一步：'+s.text;
+  const p=projects.find(x=>x.id===c.projectId),s=p&&p.subtasks.find(x=>!x.done),ch=s&&(s.children||[]).find(x=>!x.done);
+  if(ch)return'当前一步：'+(ch.time?ch.time+' ':'')+ch.text;
+  if(s)return'当前一天：'+s.text;
   if((c.logIds||[]).length)return'项目步骤已完成，去“观”判断是否需要调整';
   return'继续推进这条行动链';
 }
@@ -1808,6 +1940,7 @@ function goPage(p){
   if(p==='Choose')renderDecisions();
   if(p==='Frame')renderFrames();
   if(p==='Project')renderProjects();
+  if(p==='Start')renderTodayDashboard();
   renderChainStrip();
 }
 
@@ -1830,6 +1963,7 @@ function addTask(){
     frameId:frameId?Number(frameId):null,
     projectId:pendingProjectLink?pendingProjectLink.projectId:null,
     subtaskId:pendingProjectLink?pendingProjectLink.subtaskId:null,
+    childId:pendingProjectLink?pendingProjectLink.childId:null,
     chainId:chain?chain.id:null,
     done:false,
     createdAt:Date.now()
@@ -1905,7 +2039,8 @@ function renderTasks(){
     const fr=t.frameId?frames.find(f=>f.id===t.frameId):null;
     const sourceProject=t.projectId?projects.find(p=>p.id===t.projectId):null;
     const sourceSub=sourceProject&&sourceProject.subtasks.find(s=>String(s.id)===String(t.subtaskId));
-    const shownTitle=sourceSub?(sourceProject.title+'：'+sourceSub.text):t.title;
+    const sourceChild=sourceSub&&(sourceSub.children||[]).find(ch=>String(ch.id)===String(t.childId));
+    const shownTitle=sourceChild?(sourceProject.title+'：'+sourceChild.text):(sourceSub?(sourceProject.title+'：'+sourceSub.text):t.title);
     const doneMark=t.done?`<div class="task-check done"></div>`:`<div class="task-check" onclick="requestComplete(${t.id})"></div>`;
     return `
     <div class="task exp">
@@ -2020,6 +2155,9 @@ function confirmComplete(){
       title:t.title,
       taskId:t.id,
       chainId:t.chainId||null,
+      projectId:t.projectId||null,
+      subtaskId:t.subtaskId||null,
+      childId:t.childId||null,
       observations:[obs1,obs2,obs3],
       feel:feel||'',
       date:Date.now()
@@ -2031,11 +2169,11 @@ function confirmComplete(){
     if(t.projectId&&t.subtaskId){
       const p=projects.find(x=>x.id===t.projectId);
       const s=p&&p.subtasks.find(x=>String(x.id)===String(t.subtaskId));
-      if(s){s.done=true;(s.children||[]).forEach(ch=>ch.done=true);s.completedViaTask=t.id;sv('projects',projects)}
+      if(s){if(t.childId){const ch=(s.children||[]).find(x=>String(x.id)===String(t.childId));if(ch)ch.done=true;if((s.children||[]).length)s.done=s.children.every(x=>x.done)}else{s.done=true;(s.children||[]).forEach(ch=>ch.done=true)}s.completedViaTask=t.id;sv('projects',projects)}
     }
   }
   closeModal('modComplete');
-  renderTasks();
+  renderTasks();renderProjects();renderTodayDashboard();
   openModal('modRouteObserve');
 }
 
@@ -2050,6 +2188,8 @@ function getApiKey(){return localStorage.getItem('shi.apiKey')||''}
 const DOUBAO_MODEL='doubao-seed-2-0-mini-260428';
 function openSettings(){
   document.getElementById('apiKeyInput').value=getApiKey();
+  document.getElementById('profileDetail').value=userProfile.detail||'精细到休息、吃饭和缓冲时间';
+  document.getElementById('profileRhythm').value=userProfile.rhythm||'';
   document.getElementById('profileSchedule').value=userProfile.schedule||'';
   document.getElementById('profileLearning').value=userProfile.learning||'';
   document.getElementById('profileObstacles').value=userProfile.obstacles||'';
@@ -2057,11 +2197,13 @@ function openSettings(){
   openModal('modSettings');
 }
 function saveUserProfile(){
-  userProfile={schedule:document.getElementById('profileSchedule').value.trim(),learning:document.getElementById('profileLearning').value.trim(),obstacles:document.getElementById('profileObstacles').value.trim(),other:document.getElementById('profileOther').value.trim()};
+  userProfile={detail:document.getElementById('profileDetail').value,rhythm:document.getElementById('profileRhythm').value.trim(),schedule:document.getElementById('profileSchedule').value.trim(),learning:document.getElementById('profileLearning').value.trim(),obstacles:document.getElementById('profileObstacles').value.trim(),other:document.getElementById('profileOther').value.trim()};
   sv('userProfile',userProfile);alert('个人档案已保存。之后的AI商量、计划、检查和复盘都会参考它。');
 }
 function buildUserProfileContext(){
   const parts=[];
+  if(userProfile.detail)parts.push('计划细致程度：'+userProfile.detail);
+  if(userProfile.rhythm)parts.push('常用专注与休息节奏：'+userProfile.rhythm);
   if(userProfile.schedule)parts.push('作息、时间与精力：'+userProfile.schedule);
   if(userProfile.learning)parts.push('学习习惯与有效方法：'+userProfile.learning);
   if(userProfile.obstacles)parts.push('常见卡点与需要避免：'+userProfile.obstacles);
@@ -2123,7 +2265,7 @@ function importData(evt){
       stuckRecords=data.stuckRecords||[];
       actionChains=data.actionChains||[];
       activeChainId=data.activeChainId||null;
-      userProfile=data.userProfile||{schedule:'',learning:'',obstacles:'',other:''};
+      userProfile=data.userProfile||{detail:'精细到休息、吃饭和缓冲时间',rhythm:'',schedule:'',learning:'',obstacles:'',other:''};
       sv('tasks',tasks);sv('logs',logs);sv('decisions',decisions);sv('frames',frames);sv('reviews',reviews);sv('projects',projects);sv('sparks',sparks);sv('stuckRecords',stuckRecords);sv('actionChains',actionChains);sv('activeChainId',activeChainId);sv('userProfile',userProfile);
       renderTasks();renderFrames();renderDecisions();renderLogs();renderProjects();refreshFrameLinkOptions();updateOverviewBar();
       alert('导入完成。');
@@ -2280,7 +2422,7 @@ function sealFrameNow(){
   refreshFrameLinkOptions();
   updateOverviewBar();
   showConfirm('框架已经成为这条行动链的地图。接下来把它变成一个可执行项目吗？',()=>{
-    document.getElementById('prTitle').value=frDraftTopic;goPage('Project');window.scrollTo(0,0);
+    createTaskFromFrame(frameId);
   });
 }
 
@@ -2324,7 +2466,7 @@ function renderFrames(){
       ${progressHtml}
       ${histHtml}
       <div class="fr-actions">
-        <div class="fr-action" onclick="createTaskFromFrame(${f.id})">+ 从这里创建任务</div>
+        <div class="fr-action" onclick="createTaskFromFrame(${f.id})">+ 用这个框架生成完整计划</div>
         <div class="fr-action" onclick="speakText('${f.id}')">🔊 朗读</div>
         <div class="fr-action" onclick="requestRevise(${f.id})">申请修订</div>
       </div>
@@ -2338,30 +2480,66 @@ function toggleHist(id){
 }
 
 function createTaskFromFrame(frameId){
-  refreshFrameLinkOptions();
-  goPage('Start');
-  const sel=document.getElementById('inFrameLink');
-  sel.value=String(frameId);
-  document.getElementById('inTitle').focus();
-  window.scrollTo(0,0);
-}
-
-/* ============ audio: native browser text-to-speech, no cost, no API needed ============ */
-let currentUtterance=null;
-function speakText(frameId){
   const f=frames.find(x=>String(x.id)===String(frameId));
   if(!f)return;
-  if(!('speechSynthesis' in window)){alert('这个浏览器不支持朗读');return}
-  if(currentUtterance&&speechSynthesis.speaking){
-    speechSynthesis.cancel();
-    currentUtterance=null;
-    return;
+  const chain=actionChains.find(c=>String(c.frameId)===String(frameId))||getActiveChain()||ensureChain(f.topic,'Frame');
+  if(chain){
+    chain.title=f.topic;
+    chain.frameId=f.id;
+    chain.phase='Project';
+    chain.updatedAt=Date.now();
+    activeChainId=chain.id;
+    saveChains();
   }
-  const u=new SpeechSynthesisUtterance(f.topic+'。'+f.text);
-  u.lang='zh-CN';
-  u.rate=1.3;
-  currentUtterance=u;
-  speechSynthesis.speak(u);
+  document.getElementById('prTitle').value=f.topic;
+  goPage('Project');
+  window.scrollTo(0,0);
+  const key=getApiKey();
+  if(!key){openSettings();return}
+  setTimeout(()=>openConsult('project',{
+    title:f.topic,
+    frameId:f.id,
+    frameText:f.text,
+    source:'frame'
+  }),120);
+}
+
+/* ============ audio: native browser text-to-speech, 1.5x, no API needed ============ */
+let currentUtterance=null;
+function setSpeechUi(on){const b=document.getElementById('readPageBtn');if(b)b.classList.toggle('speaking',!!on)}
+function stopSpeech(){if('speechSynthesis' in window)speechSynthesis.cancel();currentUtterance=null;setSpeechUi(false)}
+function speakRawText(text){
+  if(!('speechSynthesis' in window)){alert('这个浏览器不支持朗读');return}
+  const cleaned=String(text||'').replace(/\s+/g,' ').trim();if(!cleaned)return;
+  if(currentUtterance&&speechSynthesis.speaking){stopSpeech();return}
+  const u=new SpeechSynthesisUtterance(cleaned);u.lang='zh-CN';u.rate=1.5;u.pitch=1;
+  u.onend=()=>{currentUtterance=null;setSpeechUi(false)};u.onerror=()=>{currentUtterance=null;setSpeechUi(false)};
+  currentUtterance=u;setSpeechUi(true);speechSynthesis.cancel();speechSynthesis.speak(u);
+}
+function elementReadableText(el){
+  if(!el)return'';const pieces=[];
+  el.querySelectorAll('input,textarea,select').forEach(node=>{const val=(node.value||'').trim();if(val)pieces.push(val)});
+  return (el.innerText||'')+' '+pieces.join('。');
+}
+function speakElement(el){speakRawText(elementReadableText(el))}
+function speakCurrentPage(){const page=document.querySelector('.pg.on');const title=document.getElementById('hdrTitle')?.textContent||'';speakRawText(title+'。'+elementReadableText(page))}
+function speakProjectPlan(){
+  const p=projects.find(x=>x.id===activeProjectPlanId);if(!p)return;
+  const text=[p.title,p.period||'',p.goal||'',...(p.rules||[]),...p.subtasks.flatMap(s=>[[s.day,s.text,s.acceptance].filter(Boolean).join('。'),...(s.children||[]).map(ch=>[ch.time,ch.text,ch.detail].filter(Boolean).join('。'))])].filter(Boolean).join('。');
+  speakRawText(text);
+}
+function speakPlanDay(projectId,subId){
+  const p=projects.find(x=>x.id===projectId);const s=p&&p.subtasks.find(x=>String(x.id)===String(subId));if(!s)return;
+  const text=[s.day||'',s.text||'',s.acceptance?('验收标准。'+s.acceptance):'',...(s.children||[]).map(ch=>[ch.time,ch.text,ch.detail].filter(Boolean).join('。'))].filter(Boolean).join('。');
+  speakRawText(text);
+}
+function speakText(frameId){const f=frames.find(x=>String(x.id)===String(frameId));if(f)speakRawText(f.topic+'。'+f.text)}
+function installModalReaders(){
+  document.querySelectorAll('.modal-box').forEach(box=>{
+    if(box.querySelector(':scope > .modal-read-btn'))return;
+    const btn=document.createElement('button');btn.type='button';btn.className='modal-read-btn';btn.textContent='🔊 1.5×';
+    btn.onclick=(e)=>{e.stopPropagation();speakElement(box)};box.appendChild(btn);
+  });
 }
 
 function requestRevise(id){
@@ -2514,13 +2692,13 @@ function lockDecision(){
   }
 }
 
-function turnDecisionIntoTask(){
-  const d=window.__dcData;
-  resetDecision();
-  goPage('Start');
-  document.getElementById('inTitle').value=d.title;
-  document.getElementById('inToday').focus();
+function advanceAfterDecision(){
+  const d=window.__dcData,chain=getActiveChain();resetDecision();
+  if(chain&&chain.projectId){const p=projects.find(x=>String(x.id)===String(chain.projectId)),s=p&&p.subtasks.find(x=>!x.done);if(p&&s){startSubtaskToday(p.id,String(s.id));return}}
+  if(chain){chain.phase='Project';chain.updatedAt=Date.now();saveChains()}
+  document.getElementById('prTitle').value=(chain&&chain.title)||d.title;goPage('Project');window.scrollTo(0,0);
 }
+function turnDecisionIntoTask(){advanceAfterDecision()}
 
 function cancelDecision(){
   clearInterval(dcTimer);
@@ -2573,68 +2751,137 @@ function genProjectAI(){
   openConsult('project',{title});
 }
 
-function applyProjectText(text,title){
-  const lines=text.split('\n').map(l=>l.trim()).filter(Boolean);
-  const meta={title:title,period:'',goal:'',rules:[]};
-  const subtasks=[];let phase='未分阶段',phaseGoal='',current=null;
+function projectCalendarQuality(p){
+  const days=(p&&p.subtasks)||[];
+  if(!days.length)return {ok:false,reason:'没有按天生成任务'};
+  const hasDay=days.filter(s=>(s.day||'').trim()).length;
+  const allChildren=days.flatMap(s=>s.children||[]);
+  const daysWithAny=days.filter(s=>(s.children||[]).length>0).length;
+  const detailedDays=days.filter(s=>(s.children||[]).length>=4).length;
+  const exactTimed=allChildren.filter(ch=>/\d{1,2}\s*[:：]\s*\d{2}\s*[-—~至到]\s*\d{1,2}\s*[:：]\s*\d{2}/.test(ch.time||'')).length;
+  const hasSomeTime=allChildren.filter(ch=>(ch.time||'').trim()).length;
+  const avg=allChildren.length/days.length;
+  const ok=
+    hasDay===days.length &&
+    daysWithAny===days.length &&
+    hasSomeTime===allChildren.length &&
+    (days.length<=2 || detailedDays/days.length>=0.65) &&
+    (allChildren.length===0 ? false : exactTimed/allChildren.length>=0.55) &&
+    avg>=3;
+  const reason=!hasDay?'缺少日期/第几天'
+    :daysWithAny<days.length?'有些天没有内部时间块'
+    :hasSomeTime<allChildren.length?'有步骤没有时间'
+    :detailedDays/days.length<0.65?'大多数天还不够细'
+    :exactTimed/allChildren.length<0.55?'具体钟点太少'
+    :avg<3?'每天的安排太少'
+    :'';
+  return {ok,reason,days:days.length,blocks:allChildren.length,exactTimed};
+}
+
+function parseProjectDraft(text,title){
+  const lines=text.split('\n').map(l=>l.trim()).filter(Boolean),meta={title:title,period:'',goal:'',rules:[]},subtasks=[];let phase='未分阶段',phaseGoal='',current=null;
   lines.forEach((line,i)=>{
     if(line.startsWith('项目：'))meta.title=line.slice(3).trim()||title;
     else if(line.startsWith('周期：'))meta.period=line.slice(3).trim();
     else if(line.startsWith('总目标：'))meta.goal=line.slice(4).trim();
     else if(line.startsWith('固定规则：'))meta.rules=line.slice(5).split(/[；;]/).map(x=>x.trim()).filter(Boolean);
-    else if(line.startsWith('阶段：')){
-      const parts=line.slice(3).split('｜');phase=(parts[0]||'未分阶段').trim();phaseGoal=(parts[1]||'').trim();
-    }else if(line.startsWith('任务：')){
-      const parts=line.slice(3).split('｜');
-      current={id:Date.now()+i+Math.random(),day:(parts[0]||'').trim(),text:(parts[1]||parts[0]||'').trim(),acceptance:(parts.slice(2).join('｜').replace(/^验收[：:]?/,'')||'').trim(),phase,phaseGoal,children:[],done:false,note:''};
-      subtasks.push(current);
-    }else if(line.startsWith('步骤：')&&current){
-      const parts=line.slice(3).split('｜');
-      current.children.push({id:Date.now()+i+Math.random(),time:(parts[0]||'').trim(),text:(parts[1]||'').trim(),detail:(parts.slice(2).join('｜')||'').trim(),done:false});
-    }
+    else if(line.startsWith('阶段：')){const parts=line.slice(3).split('｜');phase=(parts[0]||'未分阶段').trim();phaseGoal=(parts[1]||'').trim()}
+    else if(line.startsWith('任务：')){const parts=line.slice(3).split('｜');current={id:Date.now()+i+Math.random(),day:(parts[0]||'').trim(),text:(parts[1]||'').trim(),acceptance:(parts.slice(2).join('｜').replace(/^验收[：:]?/,'')||'').trim(),phase,phaseGoal,children:[],done:false,note:''};subtasks.push(current)}
+    else if(line.startsWith('步骤：')&&current){const parts=line.slice(3).split('｜');let ds=parts.slice(2),acceptance='';if(ds.length&&/^验收[：:]/.test(ds[ds.length-1]))acceptance=ds.pop().replace(/^验收[：:]/,'').trim();current.children.push({id:Date.now()+i+Math.random(),time:(parts[0]||'').trim(),text:(parts[1]||'').trim(),detail:(ds.join('｜')||'').trim(),acceptance,done:false})}
   });
-  if(!subtasks.length){
-    lines.forEach((l,i)=>subtasks.push({id:Date.now()+i+Math.random(),text:l.replace(/^[\d.\-、）)]+\s*/,''),phase:'执行阶段',phaseGoal:'',day:'',acceptance:'',children:[],done:false,note:''}));
-  }
-  if(!subtasks.length){alert('没能解析出步骤，回到对话里让AI重新给一版');return}
-
-  const projectId=Date.now();
-  const chain=getActiveChain()||ensureChain(title,'Project');
-  projects.unshift({
-    id:projectId,
-    title:meta.title||title,
-    chainId:chain?chain.id:null,
-    period:meta.period,
-    goal:meta.goal,
-    rules:meta.rules,
-    subtasks,
-    createdAt:Date.now()
-  });
+  return {id:Date.now(),title:meta.title||title,period:meta.period,goal:meta.goal,rules:meta.rules,subtasks};
+}
+function preservePlanProgress(old,candidate){
+  candidate.subtasks.forEach(ns=>{const os=(old.subtasks||[]).find(x=>x.day===ns.day);if(!os)return;ns.id=os.id;ns.note=os.note||'';ns.done=!!os.done;ns.children.forEach(nc=>{const oc=(os.children||[]).find(x=>(x.time||'')===(nc.time||'')&&(x.text||'')===(nc.text||''));if(oc){nc.id=oc.id;nc.done=!!oc.done}});if(ns.children.length)ns.done=ns.children.every(x=>x.done)});return candidate;
+}
+function applyProjectText(text,title,ctx){
+  const draft=parseProjectDraft(text,title);if(!draft.subtasks.length){alert('这版没有生成按天计划，所以没有保存。');return null}
+  const quality=projectCalendarQuality(draft);if(!quality.ok){alert('这版仍然不是合格的逐日时间表：'+quality.reason+'。请让 AI 继续细化。');return null}
+  const old=ctx&&ctx.replaceProjectId?projects.find(x=>String(x.id)===String(ctx.replaceProjectId)):null;
+  if(old){draft.id=old.id;draft.chainId=old.chainId;draft.createdAt=old.createdAt;draft.versions=old.versions||[];preservePlanProgress(old,draft);showPlanDiff(old,draft,(ctx&&ctx.changeReason)||'AI重新排期',(ctx&&ctx.targetSubId)||null);return {preview:true,projectId:old.id}}
+  const chain=getActiveChain()||ensureChain(title,'Project'),projectId=Date.now(),saved={...draft,id:projectId,chainId:chain?chain.id:null,createdAt:Date.now(),versions:[]};projects.unshift(saved);
   if(chain){chain.title=chain.title||title;chain.projectId=projectId;chain.phase='Project';chain.updatedAt=Date.now();activeChainId=chain.id;saveChains()}
-  sv('projects',projects);
-  document.getElementById('prTitle').value='';
-  renderProjects();
+  sv('projects',projects);document.getElementById('prTitle').value='';renderProjects();renderTodayDashboard();return projectId;
+}
+
+
+function conciseDayPlan(s){if(!s)return'（无）';return [s.day+'｜'+s.text,'验收：'+(s.acceptance||'未写'),...(s.children||[]).map(ch=>(ch.done?'✓ ':'')+(ch.time||'')+' '+ch.text+(ch.detail?'｜'+ch.detail:''))].join('\n')}
+function changedPlanDays(before,after){const keys=new Set([...(before.subtasks||[]).map(x=>x.day),...(after.subtasks||[]).map(x=>x.day)]);return [...keys].filter(day=>conciseDayPlan((before.subtasks||[]).find(x=>x.day===day))!==conciseDayPlan((after.subtasks||[]).find(x=>x.day===day)))}
+function showPlanDiff(before,candidate,reason,targetSubId){
+  const days=changedPlanDays(before,candidate),target=targetSubId?(before.subtasks||[]).find(x=>String(x.id)===String(targetSubId)):null,show=(target?[target.day]:days).slice(0,4);
+  document.getElementById('planDiffSummary').textContent=`原因：${reason||'AI调整'}。共影响 ${days.length} 天；应用前会自动保存旧版本，可随时撤销。`;
+  document.getElementById('planDiffBefore').textContent=show.map(day=>conciseDayPlan((before.subtasks||[]).find(x=>x.day===day))).join('\n\n')||'未找到对应日期';
+  document.getElementById('planDiffAfter').textContent=show.map(day=>conciseDayPlan((candidate.subtasks||[]).find(x=>x.day===day))).join('\n\n')||'未找到对应日期';
+  document.getElementById('acceptTodayOnlyBtn').style.display=targetSubId?'block':'none';
+  pendingPlanChange={projectId:before.id,before:clonePlanState(before),candidate:clonePlanState(candidate),reason:reason||'AI调整',targetSubId:targetSubId||null};openModal('modPlanDiff');
+}
+function acceptPlanChange(scope){
+  if(!pendingPlanChange)return;const p=projects.find(x=>String(x.id)===String(pendingPlanChange.projectId));if(!p)return;snapshotProject(p,pendingPlanChange.reason);
+  if(scope==='day'&&pendingPlanChange.targetSubId){const od=p.subtasks.find(x=>String(x.id)===String(pendingPlanChange.targetSubId)),nd=od&&pendingPlanChange.candidate.subtasks.find(x=>x.day===od.day);if(nd){const id=od.id,note=od.note||'';Object.assign(od,JSON.parse(JSON.stringify(nd)),{id,note})}}
+  else{const versions=p.versions,c=JSON.parse(JSON.stringify(pendingPlanChange.candidate));c.versions=versions;c.id=p.id;c.chainId=p.chainId;c.createdAt=p.createdAt;projects[projects.findIndex(x=>String(x.id)===String(p.id))]=c}
+  const changed=projects.find(x=>String(x.id)===String(pendingPlanChange.projectId));if(changed)changed.needsAdjustment=false;sv('projects',projects);closeModal('modPlanDiff');pendingPlanChange=null;renderProjects();renderTodayDashboard();renderChainStrip();if(activeProjectPlanId)renderProjectPlan();
+}
+function rejectPlanChange(){pendingPlanChange=null;closeModal('modPlanDiff')}
+function pickRepairType(el){document.querySelectorAll('#repairOptions .repair-option').forEach(x=>x.classList.remove('on'));el.classList.add('on');selectedRepairType=el.dataset.v||''}
+function openPlanRepair(projectId,subId,preset){
+  const p=projects.find(x=>String(x.id)===String(projectId)),s=p&&(p.subtasks||[]).find(x=>String(x.id)===String(subId));if(!p||!s)return;
+  activeRepairContext={projectId:p.id,subId:s.id};selectedRepairType=preset||'';document.querySelectorAll('#repairOptions .repair-option').forEach(x=>x.classList.toggle('on',x.dataset.v===selectedRepairType));
+  document.getElementById('repairTargetText').textContent='项目：'+p.title+'｜'+s.day+' '+s.text;document.getElementById('repairAvailable').value='';document.getElementById('repairDetail').value='';openModal('modPlanRepair');
+}
+function serializeFullProject(p){
+  const lines=[`项目：${p.title}`,`周期：${p.period||''}`,`总目标：${p.goal||''}`,`固定规则：${(p.rules||[]).join('；')}`];let last='';
+  (p.subtasks||[]).forEach(s=>{if((s.phase||'')!==last){last=s.phase||'执行阶段';lines.push(`阶段：${last}｜${s.phaseGoal||''}`)}lines.push(`任务：${s.day}｜${s.text}｜验收：${s.acceptance||''}`);(s.children||[]).forEach(ch=>lines.push(`步骤：${ch.time||''}｜${ch.text||''}｜${ch.detail||''}${ch.acceptance?'｜验收：'+ch.acceptance:''}`))});return lines.join('\n');
+}
+async function runPlanRepairAI(){
+  if(!activeRepairContext)return;const p=projects.find(x=>String(x.id)===String(activeRepairContext.projectId)),s=p&&(p.subtasks||[]).find(x=>String(x.id)===String(activeRepairContext.subId));if(!p||!s)return;
+  const key=getApiKey();if(!key){closeModal('modPlanRepair');openSettings();return}const issue=selectedRepairType||'计划与实际情况不一致',available=document.getElementById('repairAvailable').value.trim(),detail=document.getElementById('repairDetail').value.trim(),btn=document.getElementById('btnRepairAI');btn.classList.add('loading');btn.textContent='正在重新排…';
+  try{
+    const prompt=`${buildUserProfileContext()}
+
+你是执行计划修复助手。基于现有计划，只改真正受影响的部分，并输出完整、可替换的逐日时间计划。
+变化发生在：${s.day}｜${s.text}
+变化类型：${issue}
+实际剩余时间：${available||'用户未补充'}
+补充说明：${detail||'无'}
+
+现有计划：
+${serializeFullProject(p)}
+
+要求：已完成内容尽量保留；优先修复今天；只有无法吸收的内容才顺延；保留吃饭、休息、缓冲和收尾；输出严格使用“项目、周期、总目标、固定规则、阶段、任务、步骤”格式，其中步骤写成“步骤：HH:MM-HH:MM｜具体动作｜说明｜验收：结果”，不要用Markdown。`;
+    const text=await callClaude(key,prompt,9000),candidate=parseProjectDraft(text,p.title),q=projectCalendarQuality(candidate);if(!q.ok)throw new Error('AI给出的调整还不够完整：'+q.reason);
+    candidate.id=p.id;candidate.chainId=p.chainId;candidate.createdAt=p.createdAt;candidate.versions=p.versions||[];preservePlanProgress(p,candidate);p.needsAdjustment=true;sv('projects',projects);closeModal('modPlanRepair');showPlanDiff(p,candidate,issue+(detail?'：'+detail:''),s.id);
+  }catch(e){alert('调整失败：'+e.message)}finally{btn.classList.remove('loading');btn.textContent='✦ AI 生成调整方案'}
+}
+
+function serializeProjectForAI(p){
+  return (p.subtasks||[]).map(s=>{
+    const children=(s.children||[]).map(ch=>`${ch.time||''} ${ch.text||''} ${ch.detail||''}`.trim()).join('；');
+    return `${s.day||'未标日期'}｜${s.text||''}｜${s.acceptance||''}${children?'｜现有步骤：'+children:''}`;
+  }).join('\n');
+}
+
+function rebuildProjectAsCalendar(projectId){
+  const p=projects.find(x=>String(x.id)===String(projectId));
+  if(!p)return;
+  const key=getApiKey();
+  if(!key){closeProjectPlan();openSettings();return}
+  showConfirm('会保留项目名称，但用新的“按天、按钟点”计划替换现在这份普通任务清单。继续吗？',()=>{
+    closeProjectPlan();
+    goPage('Project');
+    setTimeout(()=>openConsult('project',{
+      title:p.title,
+      replaceProjectId:p.id,
+      existingProject:serializeProjectForAI(p),
+      existingPeriod:p.period||'',
+      source:'rebuild',
+      changeReason:'AI重新按每天和时间排期'
+    }),120);
+  });
 }
 
 function renderProjects(){
-  const list=document.getElementById('projectList');
-  if(!projects.length){
-    list.innerHTML='<div class="empty"><div class="empty-mark">🌾</div><div class="empty-sub">还没有大任务。<br>写一个，让AI帮你拆开。</div></div>';
-    return;
-  }
-  list.innerHTML=projects.map(p=>{
-    const done=p.subtasks.filter(s=>s.done).length;
-    const total=p.subtasks.length;
-    const pct=total?Math.round(done/total*100):0;
-    return `
-    <div class="task" onclick="openProjectPlan(${p.id})" style="cursor:pointer">
-      <div class="fr-progress" style="margin-top:0">
-        <div class="task-title" style="margin-bottom:6px">${esc(p.title)}</div>
-        <div class="fr-progress-txt">${done} / ${total} 完成</div>
-        <div class="fr-progress-bar"><div class="fr-progress-fill" style="width:${pct}%"></div></div>
-      </div>
-    </div>`;
-  }).join('');
+  const list=document.getElementById('projectList');if(!projects.length){list.innerHTML='<div class="empty"><div class="empty-mark">🌾</div><div class="empty-sub">还没有大任务。<br>写一个，让AI帮你生成完整日程。</div></div>';return}
+  list.innerHTML=projects.map(p=>{const pr=projectProgress(p);return `<div class="task" onclick="openProjectPlan(${p.id})" style="cursor:pointer"><div class="fr-progress" style="margin-top:0"><div class="project-status">${esc(projectStatusText(p))}</div><div class="task-title" style="margin-bottom:6px">${esc(p.title)}</div><div class="fr-progress-txt">${pr.done} / ${pr.total} 时间块 · ${pr.doneDays}/${pr.totalDays} 天完成</div><div class="fr-progress-bar"><div class="fr-progress-fill" style="width:${pr.pct}%"></div></div></div></div>`}).join('');renderTodayDashboard();
 }
 
 let activeProjectPlanId=null;
@@ -2646,17 +2893,21 @@ function setProjectPlanFilter(v){projectPlanFilter=v;renderProjectPlan()}
 function togglePlanDay(id){projectPlanOpen[id]=!projectPlanOpen[id];renderProjectPlan()}
 function renderProjectPlan(){
   const p=projects.find(x=>x.id===activeProjectPlanId),root=document.getElementById('projectPlanContent');if(!p||!root)return;
-  const done=p.subtasks.filter(s=>s.done).length,total=p.subtasks.length,pct=total?Math.round(done/total*100):0;
+  const pr=projectProgress(p),done=pr.done,total=pr.total,pct=pr.pct;
+  const calendarQuality=projectCalendarQuality(p);
   const phases=[...new Set(p.subtasks.map(s=>s.phase||'执行阶段'))];let lastPhase='';
   const days=p.subtasks.filter(s=>projectPlanFilter==='all'||(s.phase||'执行阶段')===projectPlanFilter).map(s=>{
     const phase=s.phase||'执行阶段';const phaseHtml=phase!==lastPhase?`<div class="plan-phase-title"><span>${esc(phase)}${s.phaseGoal?` · ${esc(s.phaseGoal)}`:''}</span></div>`:'';lastPhase=phase;
     const children=(s.children||[]).map(ch=>`<div class="plan-step"><div class="plan-check ${ch.done?'done':''}" onclick="event.stopPropagation();toggleChildStep(${p.id},'${s.id}','${ch.id}')"></div><div class="plan-step-time">${esc(ch.time||'按顺序')}</div><div class="plan-step-main"><b>${esc(ch.text)}</b>${ch.detail?`<p>${esc(ch.detail)}</p>`:''}</div><span style="font-size:12px;color:#999;cursor:pointer" onclick="editChildStep(${p.id},'${s.id}','${ch.id}')">✎</span></div>`).join('');
-    return `${phaseHtml}<div class="plan-day ${projectPlanOpen[s.id]?'open':''}"><div class="plan-day-head" onclick="togglePlanDay('${s.id}')"><div class="plan-date"><b>${esc(s.day||'任务')}</b><small>${esc(phase)}</small></div><span class="plan-tag">${s.done?'已完成':'进行中'}</span><div class="plan-day-title">${esc(s.text)}</div><span class="plan-arr">⌄</span><div class="plan-check ${s.done?'done':''}" onclick="event.stopPropagation();toggleSubtask(${p.id},'${s.id}')"></div></div><div class="plan-day-body">${s.acceptance?`<div class="plan-accept">验收：${esc(s.acceptance)}</div>`:''}${children||'<div class="plan-step"><div class="plan-step-main"><b>尚未拆分内部步骤</b><p>可以使用“AI拆小”补充详细时间块。</p></div></div>'}<button class="plan-start-btn" onclick="startSubtaskToday(${p.id},'${s.id}');closeProjectPlan()">把这一天送到“始”执行</button><div style="display:flex;gap:10px;justify-content:center;margin-top:9px;font-size:10px;color:#2a3f5f"><span onclick="splitSubtaskAI(${p.id},'${s.id}')">✦ AI拆小</span><span onclick="editSubtask(${p.id},'${s.id}')">编辑</span><span onclick="editSubtaskNote(${p.id},'${s.id}')">记笔记</span></div></div></div>`;
+    return `${phaseHtml}<div class="plan-day ${projectPlanOpen[s.id]?'open':''}"><div class="plan-day-head" onclick="togglePlanDay('${s.id}')"><div class="plan-date"><b>${esc(s.day||'任务')}</b><small>${esc(phase)}</small></div><span class="plan-tag">${s.done?'已完成':'进行中'}</span><div class="plan-day-title">${esc(s.text)}</div><span class="plan-arr">⌄</span><div class="plan-check ${s.done?'done':''}" onclick="event.stopPropagation();toggleSubtask(${p.id},'${s.id}')"></div></div><div class="plan-day-body">${s.acceptance?`<div class="plan-accept">验收：${esc(s.acceptance)}</div>`:''}${children||'<div class="plan-step"><div class="plan-step-main"><b>尚未拆分内部步骤</b><p>可以使用“AI拆小”补充详细时间块。</p></div></div>'}<button class="plan-start-btn" onclick="startSubtaskToday(${p.id},'${s.id}');closeProjectPlan()">把这一天送到“始”执行</button><div class="plan-repair-row"><span class="plan-repair-chip" onclick="openPlanRepair(${p.id},'${s.id}','我起晚了')">起晚了</span><span class="plan-repair-chip" onclick="openPlanRepair(${p.id},'${s.id}','今天可用时间减少')">时间减少</span><span class="plan-repair-chip" onclick="openPlanRepair(${p.id},'${s.id}','任务比预计困难')">任务更难</span><span class="plan-repair-chip" onclick="openPlanRepair(${p.id},'${s.id}','今天无法完成')">今天做不完</span></div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:9px;font-size:10px;color:#2a3f5f"><span class="plan-day-read" onclick="speakPlanDay(${p.id},'${s.id}')">🔊 朗读当天</span><span onclick="splitSubtaskAI(${p.id},'${s.id}')">✦ AI拆小</span><span onclick="editSubtask(${p.id},'${s.id}')">编辑</span><span onclick="editSubtaskNote(${p.id},'${s.id}')">记笔记</span></div></div></div>`;
   }).join('');
-  root.innerHTML=`<div class="plan-head"><div class="plan-close" onclick="closeProjectPlan()">←</div><h1>⚡ ${esc(p.title)}</h1><p>${esc(p.period||'按实际进度推进')} · 点击每天可展开完整安排</p><div class="plan-chips"><div class="plan-chip"><b>${total}</b>任务/天</div><div class="plan-chip"><b>${phases.length}</b>阶段</div><div class="plan-chip"><b>${done}</b>已完成</div><div class="plan-chip"><b>${pct}%</b>进度</div></div></div><div class="plan-wrap">${p.goal?`<div class="plan-box plan-goal"><b>最终目标</b><br>${esc(p.goal)}</div>`:''}${(p.rules||[]).length?`<div class="plan-box plan-rules"><b>🧭 固定执行规则</b><br>${p.rules.map((r,i)=>(i+1)+'、'+esc(r)).join('<br>')}</div>`:''}<div class="plan-progress"><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700"><span>完成进度</span><span>${pct}%</span></div><div class="plan-pgb"><div class="plan-pgf" style="width:${pct}%"></div></div><div style="font-size:9px;color:#999">已完成 ${done} / ${total}</div></div><div class="plan-filter"><button class="${projectPlanFilter==='all'?'on':''}" onclick="setProjectPlanFilter('all')">全部</button>${phases.map(ph=>`<button class="${projectPlanFilter===ph?'on':''}" onclick="setProjectPlanFilter('${escAttr(ph)}')">${esc(ph)}</button>`).join('')}</div>${days}<div style="display:flex;gap:8px;margin-top:12px"><button class="plan-start-btn" onclick="genProjectReviewAI(${p.id})">AI复盘这个计划</button><button class="plan-start-btn" style="background:#777" onclick="event.stopPropagation();delProject(${p.id});closeProjectPlan()">删除</button></div></div>`;
+  root.innerHTML=`<div class="plan-head"><div class="plan-close" onclick="closeProjectPlan()">←</div><button class="plan-read-btn" type="button" onclick="speakProjectPlan()">🔊 1.5×</button><h1>⚡ ${esc(p.title)}</h1><p>${esc(p.period||'按实际进度推进')} · 点击每天可展开完整安排</p><div class="plan-chips"><div class="plan-chip"><b>${pr.totalDays}</b>天</div><div class="plan-chip"><b>${phases.length}</b>阶段</div><div class="plan-chip"><b>${done}/${total}</b>时间块</div><div class="plan-chip"><b>${pct}%</b>进度</div></div></div><div class="plan-wrap">${!calendarQuality.ok?`<div class="plan-box plan-detail-warning"><b>这份还是旧式普通任务清单</b><p>当前只有“任务名字”，没有真正按每天、每个钟点安排。点击下面按钮，AI 会根据期限、作息和个人档案，把它重做成与你上传的《16天最终冲刺》同类的日程计划。</p><button class="plan-start-btn" onclick="rebuildProjectAsCalendar(${p.id})">✦ AI 按每天和时间重做</button></div>`:''}${p.goal?`<div class="plan-box plan-goal"><b>最终目标</b><br>${esc(p.goal)}</div>`:''}${(p.rules||[]).length?`<div class="plan-box plan-rules"><b>🧭 固定执行规则</b><br>${p.rules.map((r,i)=>(i+1)+'、'+esc(r)).join('<br>')}</div>`:''}<div class="plan-progress"><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700"><span>完成进度</span><span>${pct}%</span></div><div class="plan-pgb"><div class="plan-pgf" style="width:${pct}%"></div></div><div style="font-size:9px;color:#999">已完成 ${done} / ${total} 个时间块 · ${pr.doneDays}/${pr.totalDays} 天</div></div><div class="plan-filter"><button class="${projectPlanFilter==='all'?'on':''}" onclick="setProjectPlanFilter('all')">全部</button>${phases.map(ph=>`<button class="${projectPlanFilter===ph?'on':''}" onclick="setProjectPlanFilter('${escAttr(ph)}')">${esc(ph)}</button>`).join('')}</div>${days}<div class="plan-footer-actions"><button class="plan-start-btn" onclick="startFirstIncomplete(${p.id})">计划确认，开始下一步</button><button class="plan-start-btn" onclick="rebuildProjectAsCalendar(${p.id})">AI重新按日历排期</button><button class="plan-start-btn" onclick="genProjectReviewAI(${p.id})">AI复盘这个计划</button>${(p.versions||[]).length?`<button class="plan-start-btn" style="background:#6b7280" onclick="undoLastPlanChange(${p.id})">撤销上次调整</button>`:''}<button class="plan-start-btn" style="background:#777" onclick="event.stopPropagation();delProject(${p.id});closeProjectPlan()">删除</button></div>${(p.versions||[]).length?`<div class="plan-version-note">已保存 ${(p.versions||[]).length} 个历史版本，最近一次：${esc((p.versions[0]&&p.versions[0].reason)||'计划调整')}</div>`:''}</div>`;
 }
 function escAttr(s){return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\r?\n/g,' ')}
 
+function startFirstIncomplete(projectId){
+  const p=projects.find(x=>String(x.id)===String(projectId)),s=p&&p.subtasks.find(x=>!x.done)||p&&p.subtasks[0];if(!p||!s)return;const ch=(s.children||[]).find(x=>!x.done)||(s.children||[])[0];closeProjectPlan();if(ch)startPlanChild(p.id,String(s.id),String(ch.id));else startSubtaskToday(p.id,String(s.id));
+}
 function toggleSubtask(projectId,subId){
   const p=projects.find(x=>x.id===projectId);
   if(!p)return;
@@ -2665,7 +2916,7 @@ function toggleSubtask(projectId,subId){
   s.done=!s.done;
   if((s.children||[]).length)(s.children||[]).forEach(ch=>ch.done=s.done);
   sv('projects',projects);
-  renderProjects();
+  renderProjects();renderTodayDashboard();
   if(activeProjectPlanId===projectId)renderProjectPlan();
 }
 
@@ -2674,7 +2925,7 @@ function toggleChildStep(projectId,subId,childId){
   const ch=s&&(s.children||[]).find(x=>String(x.id)===String(childId));if(!ch)return;
   ch.done=!ch.done;
   if((s.children||[]).length)s.done=s.children.every(x=>x.done);
-  sv('projects',projects);renderProjects();if(activeProjectPlanId===projectId)renderProjectPlan();
+  sv('projects',projects);renderProjects();renderTodayDashboard();if(activeProjectPlanId===projectId)renderProjectPlan();
 }
 
 function editSubtaskNote(projectId,subId){
@@ -2702,6 +2953,15 @@ function startSubtaskToday(projectId,subId){
   goPage('Start');
   window.scrollTo(0,0);
 }
+function startPlanChild(projectId,subId,childId){
+  const p=projects.find(x=>String(x.id)===String(projectId)),s=p&&p.subtasks.find(x=>String(x.id)===String(subId)),ch=s&&(s.children||[]).find(x=>String(x.id)===String(childId));if(!p||!s||!ch)return;
+  const chain=actionChains.find(c=>String(c.projectId)===String(p.id));if(chain){activeChainId=chain.id;touchChain(chain,'Start')}
+  pendingProjectLink={projectId:p.id,subtaskId:s.id,childId:ch.id};
+  document.getElementById('inTitle').value=p.title+'：'+s.day+' '+ch.text;
+  document.getElementById('inEnd').value=ch.acceptance||('完成“'+ch.text+'”，留下可检查的结果');
+  document.getElementById('inToday').value=(ch.time?ch.time+' ':'')+ch.text+(ch.detail?'；'+ch.detail:'');
+  goPage('Start');window.scrollTo(0,0);
+}
 
 let editingPlanTask=null;
 function editSubtask(projectId,subId){
@@ -2718,12 +2978,13 @@ function editSubtask(projectId,subId){
 function savePlanTaskEdit(){
   if(!editingPlanTask)return;const {projectId,subId}=editingPlanTask;
   const p=projects.find(x=>x.id===projectId),s=p&&p.subtasks.find(x=>String(x.id)===String(subId));if(!s)return;
+  snapshotProject(p,'手动编辑当天任务');
   s.day=document.getElementById('editPlanDay').value.trim();s.text=document.getElementById('editPlanTitle').value.trim();s.acceptance=document.getElementById('editPlanAcceptance').value.trim();s.phase=document.getElementById('editPlanPhase').value.trim()||'执行阶段';
   sv('projects',projects);closeModal('modEditPlanTask');editingPlanTask=null;renderProjects();if(activeProjectPlanId===projectId)renderProjectPlan();
 }
 function editChildStep(projectId,subId,childId){
   const p=projects.find(x=>x.id===projectId),s=p&&p.subtasks.find(x=>String(x.id)===String(subId)),ch=s&&(s.children||[]).find(x=>String(x.id)===String(childId));if(!ch)return;
-  showPrompt('按“时间｜动作｜说明”修改：',[ch.time,ch.text,ch.detail].join('｜'),(value)=>{const parts=value.split('｜');ch.time=(parts[0]||'').trim();ch.text=(parts[1]||parts[0]||'').trim();ch.detail=(parts.slice(2).join('｜')||'').trim();sv('projects',projects);renderProjects();if(activeProjectPlanId===projectId)renderProjectPlan()},'编辑内部步骤');
+  showPrompt('按“时间｜动作｜说明”修改：',[ch.time,ch.text,ch.detail].join('｜'),(value)=>{snapshotProject(p,'手动编辑时间块');const parts=value.split('｜');ch.time=(parts[0]||'').trim();ch.text=(parts[1]||parts[0]||'').trim();ch.detail=(parts.slice(2).join('｜')||'').trim();sv('projects',projects);renderProjects();if(activeProjectPlanId===projectId)renderProjectPlan()},'编辑内部步骤');
 }
 
 function splitSubtask(projectId,subId){
@@ -2741,17 +3002,51 @@ function splitSubtask(projectId,subId){
 function splitSubtaskAI(projectId,subId){
   const p=projects.find(x=>x.id===projectId),s=p&&p.subtasks.find(x=>String(x.id)===String(subId));
   if(!p||!s)return;const key=getApiKey();if(!key){openSettings();return}
-  openConsult('subtask',{projectId:p.id,subId:s.id,projectTitle:p.title,projectGoal:p.goal||'',subtaskTitle:s.text,phase:s.phase||'',acceptance:s.acceptance||'',note:s.note||''});
+  openConsult('subtask',{
+    projectId:p.id,
+    subId:s.id,
+    projectTitle:p.title,
+    projectGoal:p.goal||'',
+    projectPeriod:p.period||'',
+    subtaskTitle:s.text,
+    day:s.day||'',
+    phase:s.phase||'',
+    acceptance:s.acceptance||'',
+    note:s.note||'',
+    existingChildren:(s.children||[]).map(ch=>`${ch.time||''}｜${ch.text||''}｜${ch.detail||''}`).join('\n')
+  });
 }
 
 function applySubtaskBreakdown(text,ctx){
   const p=projects.find(x=>x.id===ctx.projectId),s=p&&p.subtasks.find(x=>String(x.id)===String(ctx.subId));if(!s)return;
-  const children=text.split('\n').map((line,i)=>{
-    const raw=line.replace(/^步骤：/,'').trim(),parts=raw.split('｜');
-    return {id:Date.now()+i+Math.random(),time:(parts[0]||'').trim(),text:(parts[1]||parts[0]||'').trim(),detail:(parts.slice(2).join('｜')||'').trim(),done:false};
+  const children=text.split('\n').filter(line=>line.trim().startsWith('步骤：')).map((line,i)=>{
+    const raw=line.trim().slice(3),parts=raw.split('｜');
+    let detailParts=parts.slice(2);
+    let acceptance='';
+    if(detailParts.length&&/^验收[：:]/.test(detailParts[detailParts.length-1])){
+      acceptance=detailParts.pop().replace(/^验收[：:]/,'').trim();
+    }
+    return {
+      id:Date.now()+i+Math.random(),
+      time:(parts[0]||'').trim(),
+      text:(parts[1]||'').trim(),
+      detail:(detailParts.join('｜')||'').trim(),
+      acceptance,
+      done:false
+    };
   }).filter(x=>x.text);
-  if(!children.length){alert('没有解析出小步骤，请让AI按规定格式重新整理。');return}
-  s.children=children;s.done=false;sv('projects',projects);renderProjects();if(activeProjectPlanId===ctx.projectId)renderProjectPlan();
+
+  const exact=children.filter(ch=>/\d{1,2}\s*[:：]\s*\d{2}\s*[-—~至到]\s*\d{1,2}\s*[:：]\s*\d{2}/.test(ch.time)).length;
+  if(children.length<4 || children.some(ch=>!ch.time) || exact/children.length<0.6){
+    alert('这版拆得还不够精确，所以没有覆盖原安排。请让 AI 给出至少4个时间块，并尽量使用“11:00-11:45”这样的具体钟点，同时包含休息、吃饭或缓冲。');
+    return;
+  }
+  snapshotProject(p,'AI重新拆小当天安排');
+  s.children=children;
+  s.done=false;
+  sv('projects',projects);
+  renderProjects();
+  if(activeProjectPlanId===ctx.projectId)renderProjectPlan();
 }
 
 function moveSubtask(projectId,subId,dir){
@@ -2795,11 +3090,16 @@ ${subText}
     lastReviewText=text;
     document.getElementById('reviewContent').textContent=text;
     openModal('modReview');
+    document.getElementById('reviewContent').dataset.projectId=String(projectId);
   }catch(e){
     alert('复盘失败：'+e.message);
   }
 }
 
+function adjustPlanFromReview(){
+  const id=Number(document.getElementById('reviewContent').dataset.projectId||0),p=projects.find(x=>x.id===id)||projects.find(x=>x.subtasks&&x.subtasks.some(s=>!s.done)),s=p&&p.subtasks.find(x=>!x.done);if(!p||!s){alert('没有找到可调整的后续计划。');return}
+  closeModal('modReview');openPlanRepair(p.id,String(s.id),'任务比预计困难');document.getElementById('repairDetail').value=lastReviewText||'';
+}
 /* ============ 观 : logs & stuck check ============ */
 function renderLogs(){
   const el=document.getElementById('logList');
@@ -2816,6 +3116,7 @@ function renderLogs(){
       <div class="log-title">${esc(l.title)}</div>
       <div class="log-obs">${obsHtml}</div>
       ${feelHtml}
+      ${l.projectId&&l.subtaskId?`<div class="log-adjust" onclick="openPlanRepair(${l.projectId},'${l.subtaskId}','任务比预计困难')">根据这次记录调整后续计划 →</div>`:''}
     </div>`;
   }).join('');
 }
@@ -2856,7 +3157,8 @@ function routeAfterObserve(route){
   }
   touchChain(chain,route);
   if(route==='Project'){
-    const p=projects.find(x=>x.id===chain.projectId);if(p)showPrompt('根据刚才的观察，项目哪里需要调整？','',(note)=>{if(note){p.adjustmentNote=note;sv('projects',projects);renderProjects()}},'调整项目');
+    const p=projects.find(x=>x.id===chain.projectId),latest=logs.find(l=>String(l.chainId)===String(chain.id)),s=p&&p.subtasks.find(x=>String(x.id)===String(latest&&latest.subtaskId))||p&&p.subtasks.find(x=>!x.done);
+    if(p&&s){const note=latest?((latest.observations||[]).join('；')+(latest.feel?'；感受：'+latest.feel:'')):'';goPage('Project');setTimeout(()=>{openPlanRepair(p.id,String(s.id),'任务比预计困难');document.getElementById('repairDetail').value=note},100);return}
   }
   if(route==='Choose')pendingDecisionContext={chainId:chain.id,returnPage:'Project'};
   if(route==='Frame'&&chain.frameId){requestRevise(chain.frameId);return}
@@ -3114,43 +3416,62 @@ function buildConsultPrompt(type,ctx){
 门槛必须是清晰的“满足/不满足”标准，而不是越多越好的理想条件。`;
   }
   if(type==='project'){
+    const today=new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
+    const frameContext=ctx.frameText?`\n用户已经在“框”中确认的框架如下，它只是规划依据，不要把其中的模块直接当成七个普通任务：\n${ctx.frameText}\n`:'';
+    const existingContext=ctx.existingProject?`\n这是旧计划。它可能只有几个宽泛任务，你要吸收其内容，但必须重新排成逐日时间表：\n${ctx.existingProject}\n`:'';
     return `${shared}
 
-当前任务：和用户共同制定大任务“${ctx.title}”的完整执行计划。先弄清完成标准、当前进度、截止日期或可用天数、每天可投入时间、固定作息、已有资源、主要阻碍和绝对不能牺牲的条件。要主动判断计划是否现实，并留出缓冲、补漏和复盘，而不是把任务平均切成几条待办。
+当前任务：和用户共同制定大任务“${ctx.title}”的完整执行计划。
+当前日期：${today}
+${frameContext}${existingContext}
+先弄清：最终截止日期或明确天数、每天几点起床和结束、固定课程/工作、每天可投入时间、当前进度、完成标准、已有资源、主要阻碍、休息需求和绝对不能牺牲的条件。只要“期限、每天可用时段、完成标准”中有一项不清楚，就必须先问，不能直接定稿。
 
-最终方案应像一份真正能照着执行的“冲刺/推进日程”：先给总览和固定规则，再按阶段组织；每个阶段下面安排到具体天或具体日期；每天有明确主题、验收标准，并可包含若干时间块、动作和说明。天数与密度必须根据用户真实期限生成，不要固定成16天。
+你最终生成的不是“七个章节/七条待办”，而是一张和《16天最终冲刺》同类的完整日程页面：
+1. 周期有多少天，就输出多少条“任务：”。休息日、补漏日、模考日也必须作为独立的一天。
+2. 每条“任务：”只能代表一个具体日期或第几天，不能代表“学习教材、做题、复盘”这种宽泛事项。
+3. 每一天都要有当天主题、可验收结果，以及从开始到结束的主要时间块。
+4. 时间块必须包含学习/工作动作，也要正式列出起床或启动、短休息、吃饭、较长休息、复习收尾和缓冲。
+5. 用户要求详细时，每天通常安排6-14个时间块。优先用“11:00-11:45”这种明确钟点；确实需要弹性时，可以写“约15:00-15:30”。
+6. 计划必须按真实依赖分阶段，留出补漏、复盘和意外缓冲。不要平均切割，也不要为了看起来努力而排满。
+7. 所有动作都要能单独编辑和打勾。写成具体动作，不写“继续努力”“学习一下”。
+8. 用户若说有16天，必须真的输出16个按天条目，而不是7个章节。
 
-细致度要求：如果个人档案或对话表明用户需要详细安排，每一天必须覆盖从开始到结束的主要时间块，包括起床/启动、专注块、短休息、吃饭、较长休息、复习/收尾和必要缓冲。休息必须作为正式步骤写入，不能只排学习任务。计划要详细但允许弹性：为容易波动的时间写“约”“可前后调整”或安排缓冲块，不要制造分秒不差的虚假精确。每天通常应有5-12条内部步骤；如果用户偏好较粗计划，再相应减少。
-
-最终定稿时，${CONSULT_MARKER}之后必须严格使用下面的纯文本格式，字段名不要改，方便应用生成分层计划：
+最终定稿时，${CONSULT_MARKER}之后必须严格使用以下纯文本格式，字段名不能改：
 项目：项目名称
-周期：例如16天 / 6月11日-6月27日 / 长期滚动
+周期：例如16天 / 7月14日-7月29日
 总目标：最终可验收的结果
 固定规则：规则1；规则2；规则3
 阶段：阶段一名称｜阶段目标
-任务：第1天或日期｜当天主题｜验收：当天做到什么算完成
-步骤：时间段或预计时长｜具体动作｜执行说明
-步骤：时间段或预计时长｜具体动作｜执行说明
-任务：第2天或日期｜当天主题｜验收：当天做到什么算完成
-步骤：时间段或预计时长｜具体动作｜执行说明
+任务：7月14日·第1天｜当天主题｜验收：当天做到什么算完成
+步骤：11:00-11:30｜起床、洗漱与启动｜不刷短视频，准备材料
+步骤：11:30-12:15｜具体动作｜执行说明
+步骤：12:15-13:30｜午饭与休息｜离开书桌
+任务：7月15日·第2天｜当天主题｜验收：……
+步骤：……
 阶段：阶段二名称｜阶段目标
 任务：……
 
-必须至少有2个阶段；每个任务至少有1条步骤；不要使用Markdown表格、标题符号或列表符号。`;
+至少2个阶段；每一天至少3条步骤，大多数天6-14条；大多数步骤必须是具体钟点。不要使用Markdown表格、标题符号或列表符号。`;
   }
   if(type==='subtask'){
+    const oldSchedule=ctx.existingChildren?`\n当前已有安排：\n${ctx.existingChildren}\n`:'';
     return `${shared}
 
-当前任务：把项目“${ctx.projectTitle}”中的一步“${ctx.subtaskTitle}”拆成真正可以执行的更小步骤。
+当前任务：把项目“${ctx.projectTitle}”中“${ctx.day||'这一天'}｜${ctx.subtaskTitle}”重新拆成一张当天可以直接照着执行的钟点表。
+项目周期：${ctx.projectPeriod||'未填写'}
 项目总目标：${ctx.projectGoal||'未填写'}
 所属阶段：${ctx.phase||'未填写'}
-原验收标准：${ctx.acceptance||'未填写'}
+当天验收标准：${ctx.acceptance||'未填写'}
 用户已有笔记：${ctx.note||'无'}
+${oldSchedule}
+先确认当天几点开始、几点结束、固定占用时间、当前进度、材料和真正卡点。不要只把标题换成4个小词，也不要输出“第一步、第二步”这种没有时间的列表。
 
-先询问这一步的当前进度、可投入时间、具体卡点和可用材料；结合整个项目判断是否应该拆小、改顺序或缩小当天目标，不要脱离上层目标机械分割。
-最终定稿时，${CONSULT_MARKER}之后严格每行一条，使用：
-步骤：时间段或预计时长｜具体动作｜执行说明｜验收：这一步做到什么算完成
-生成2-8条，按真实依赖顺序排列。`;
+最终定稿时，${CONSULT_MARKER}之后严格每行一条：
+步骤：11:00-11:30｜启动与准备｜具体说明｜验收：可检查结果
+步骤：11:30-12:15｜具体动作｜具体说明｜验收：可检查结果
+步骤：12:15-12:30｜短休息｜离开屏幕、喝水｜验收：按时回来
+
+生成4-14条，覆盖当天主要可用时段；至少60%的步骤使用明确的“HH:MM-HH:MM”；根据时长加入短休息、吃饭、缓冲和收尾。不要使用Markdown符号。`;
   }
   return '';
 }
@@ -3208,7 +3529,10 @@ async function runConsultTurn(){
 
   try{
     const apiMessages=consultCtx.messages.map(m=>({role:m.role,content:m.content}));
-    const text=await callClaudeMessages(key,apiMessages,1800);
+    const lastUser=[...consultCtx.messages].reverse().find(m=>m.role==='user');
+    const wantsFinal=!!(lastUser&&(/整理最终版|生成最终|定稿/.test(lastUser.content||'')));
+    const maxTokens=consultCtx.type==='project'?(wantsFinal?9000:2600):(consultCtx.type==='subtask'?(wantsFinal?3500:1800):1800);
+    const text=await callClaudeMessages(key,apiMessages,maxTokens);
     consultCtx.messages.push({role:'assistant',content:text});
     renderConsultChat();
     status.textContent='';
@@ -3261,16 +3585,23 @@ function confirmConsult(){
   }
   const finalText=lastAI.content.slice(idx+CONSULT_MARKER.length).trim();
 
+  let generatedProjectId=null;
   if(consultCtx.type==='frame'){
     document.getElementById('frText').value=finalText;
   }else if(consultCtx.type==='threshold'){
     applyThresholdText(finalText);
   }else if(consultCtx.type==='project'){
-    applyProjectText(finalText,consultCtx.title);
+    generatedProjectId=applyProjectText(finalText,consultCtx.title,consultCtx);
+    if(!generatedProjectId)return;
+    if(typeof generatedProjectId==='object'&&generatedProjectId.preview){closeConsult();return;}
   }else if(consultCtx.type==='subtask'){
     applySubtaskBreakdown(finalText,consultCtx);
   }
   closeConsult();
+  if(generatedProjectId){
+    goPage('Project');
+    setTimeout(()=>openProjectPlan(generatedProjectId),140);
+  }
 }
 
 function closeConsult(){
@@ -3341,7 +3672,9 @@ function setupStableAppViewport(){
 
 function init(){
   setupStableAppViewport();
+  installModalReaders();
   migrateActionChains();
+  projects.forEach(p=>{if(!Array.isArray(p.versions))p.versions=[]});sv('projects',projects);
   applyPageTheme('Start');
   applyShichenTheme();
   setInterval(applyShichenTheme,60*1000); // 每分钟检查一次是否跨入新时辰
@@ -3358,7 +3691,7 @@ function init(){
   renderFrameLockDurGrid();
   renderTbDurGrid();
   refreshFrameLinkOptions();
-  renderTasks();
+  renderTasks();renderTodayDashboard();
   renderStuckRecords();
   requestAnimationFrame(()=>{
     const b=document.getElementById('boot');
